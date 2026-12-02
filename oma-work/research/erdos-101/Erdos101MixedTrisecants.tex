@@ -1,0 +1,608 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\title{Four-point lines with two points on a bounded-degree curve}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+We bound the number of four-point lines that have two points on a
+fixed-degree curve. The other two points can be anywhere in the set.
+A three-point estimate controls the exceptional pencil parameters.
+
+\begin{theorem}\label{main}
+Let $S$ be a set of $n$ real projective plane points with no five
+collinear. For any nonzero plane curve of degree at most $d$, at most
+$O_d(n^{2-1/28})$ four-point lines of $S$ have at least three of
+their four points on the curve. The fourth point can be anywhere in
+$S$, and the constant is uniform in the curve coefficients.
+\end{theorem}
+
+The three-point exception in the theorem of Raz, Sharir and de Zeeuw
+is a cubic. An irreducible cubic can itself contain quadratically many
+collinear triples. We count its triples that can be completed by a
+member of a prescribed set of at most $n$ outside points.
+Green and Tao studied lines from an outside point to a coset of a
+finite subgroup on a cubic \cite[Lemma~7.7]{GT}.
+
+\section{Pairs in the same pencil fiber}
+
+Let $C$ be a geometrically irreducible real plane cubic with smooth
+real points. Let $G$ denote its smooth locus as a one-dimensional
+algebraic group, using a smooth real origin. A triple of distinct
+collinear smooth points satisfies $x+y+z=\kappa$ for a fixed element
+$\kappa$ (zero for a flex origin). This is the chord group law for
+smooth and singular cubics \cite[Sec.~2]{GT}. The complex
+normalization $\bar C$ has genus at most one. The open set $G$
+omits at most two points of $\bar C$, and its real group has at most
+two connected components. Translations extend to automorphisms of
+the smooth projective normalization.
+
+For a real point $p$ outside $C$, projecting from $p$ gives a map
+$f:\bar C\to\PP^1$ of degree three. Let $Z_p$ in $G^2$ be the closure
+there of ordered pairs of distinct points belonging to unramified
+three-point fibers contained in $G$, taking the closure over $\C$.
+All actual triples of distinct smooth points on a line through $p$
+belong to such fibers by B\'ezout's theorem.
+
+\begin{lemma}\label{geometry}
+The relation $Z_p$ has at most two complex irreducible components.
+Each component $D$ defined over $\R$ has finite translation stabilizer
+of cardinality at most $144$. Any two distinct translates of such a
+component meet in at most $144$ points. A component not defined over
+$\R$ has at most $144$ real points.
+\end{lemma}
+
+\begin{proof}
+Each point of a general fiber has exactly two choices of companion.
+There are no constant coordinate projections of a component, since
+the fibers of $f$ are finite. Hence the projection degrees of each
+component to either factor are at most two and there are at most two
+components. The map
+\[
+ \tau(x,y)=(y,\kappa-x-y)
+\]
+cycles the three points. It has order three and permutes the components,
+so it fixes each one. Its linear part on the group is
+$T(x,y)=(y,-x-y)$.
+
+The stabilizer $H$ of a component under translations is a closed
+algebraic subgroup of $G^2$. Indeed the condition $h+D\subset D$ is
+the intersection of the closed conditions $h+z\in D$ for $z\in D$,
+and inclusion is equality by irreducibility and dimension. Its
+dimension is at most one, since any orbit of $H$ in $D$ is a translate
+of $H$. If $D$ is defined over $\R$, $H$ is defined over $\R$ and
+$T(H)=H$ by invariance under $\tau$. A positive-dimensional $H$ would
+give a one-dimensional real tangent subspace at the identity invariant
+under the matrix
+\[
+ \begin{pmatrix}0&1\\-1&-1\end{pmatrix}.
+\]
+Algebraic groups in characteristic zero are smooth. The matrix has
+characteristic polynomial $t^2+t+1$, which has no real root. Thus
+$H$ is finite.
+
+The image of the closure of $D$ under the normalization maps to
+$C\times C$ followed by the Segre embedding has degree at most
+$3\cdot2+3\cdot2=12$. Indeed the pullback of a Segre hyperplane is
+the sum of the two coordinate hyperplane classes, of degree three on
+each normalized cubic. The same bound holds after translations or
+inversion, which preserve the projection degrees. The map is injective
+on $G^2$. By the projective B\'ezout inequality, distinct such curves
+have at most $144$ common points there. For a component not defined
+over $\R$, apply this bound to it and its conjugate. For the finite
+stabilizer choose $z,z'\in D$ with $h=z-z'$ outside $H$, which is
+possible since $D$ is infinite. The intersection $D\cap(h+D)$
+contains all of $z+H$. This proves the claimed uniform bounds.
+\end{proof}
+
+\section{Translating into a Cartesian grid}
+
+For nonempty finite subsets $A,B$ of $G(\R)$ put $h=|A||B|$ and
+$M=|A+B|$. In particular $h\le M^2$. Uniformly over $p\notin C$,
+\[
+ |(A\times B)\cap Z_p|\ll M^{4/3}h^{-1/3}+M^2/h+1.       \tag{1}
+\]
+To prove this, first consider a real-defined component $D$. Translate
+it by each of the $h$ vectors of $B\times A$, treating the translating
+vectors as distinct labels. Every point of $(A\times B)\cap D$ thus
+gives $h$ incidences in the grid $(A+B)^2$, one per label. Two grid
+points $v,w$ with $v-w\notin H$ share at most $144$ labels, since
+$v-D$ and $w-D$ are distinct. Partition the grid into at most $144$
+classes by numbering the members of each $H$-coset. Within each class
+the two-point bound always holds.
+
+For $1\le r\le M$ cut each real component of $G$ into intervals
+containing at most $\lceil M/r\rceil$ members of $A+B$, with cuts off
+the finite set. This uses $O(r)$ intervals in total, allowing an
+extra initial cut on a circle. Each product cell contains
+$O((M/r)^2)$ grid points. Each labeled curve visits $O(r)$ open
+cells, with an absolute constant. To check this uniformity, split
+the real pencil at its real branch values, the images of any omitted
+normalization points, and one additional value. Riemann--Hurwitz
+bounds the total ramification of the degree-three map by six.
+Over each remaining interval the real inverse branches are at most
+three continuous arcs. Ordered pairs of distinct branches give at most
+six arcs, each on one irreducible component since the fiber product is
+smooth over this interval. Fibers over cuts add only $O(1)$ points.
+The same description survives translation. Each coordinate cut meets
+a labeled curve in at most two points on $G^2$ by its projection
+degrees. Cutting the arcs there proves the cell bound.
+
+In a cell, restrict to one coset-number class with $v$ points and
+$e$ curve labels. If $s_i$ is the number incident to label $i$, then
+$\sum_i s_i(s_i-1)\le144v(v-1)$. Cauchy--Schwarz gives at most
+$e+12v\sqrt e$ incidences. Summing over $O(r^2)$ cells, using
+$\sum e=O(hr)$, and then summing over the bounded number of classes
+gives
+\[
+ I\ll hr+M^2\sqrt{h/r}.
+\]
+If $h\ge M$, take $r=\lceil M^{4/3}h^{-1/3}\rceil\le M$.
+If $h<M$, use $r=M$. Each occupied cell has
+$O(1)$ points, so $I=O(hM)=O(M^2)$. Dividing by $h$ proves (1)
+for $D$. The components not defined over $\R$ contribute $O(1)$
+points before translation. Lemma~\ref{geometry} bounds the number
+of components, giving (1) for the full relation.
+
+\section{Retaining the selected triples}
+
+Take one ordered pair $a,b$ on each completed cubic trisecant being
+counted. Different lines give different pairs. The third cubic
+point is $\kappa-a-b$, so the sumset restricted to these selected
+edges has size at most $n$. A line with three distinct points on an
+irreducible cubic cannot contain its singular point, since the
+intersection multiplicity there is at least two. Its fourth point
+is outside $C$.
+
+Let the number of selected edges be $\alpha n^2>0$. Pad each copy of
+the set of smooth cubic points to size $n$ in $G(\R)$, without adding
+edges. Apply the edge-retaining form of the Balog--Szemer\'edi--Gowers
+theorem \cite[Theorem~2.1]{CL}. It yields subsets $A,B$ with
+\[
+ M=|A+B|\ll \alpha^{-5}n,\qquad
+ |E\cap(A\times B)|\gg\alpha^2 n^2,\qquad h\gg\alpha^2 n^2 .
+\]
+For each outside point $p\in S$, the retained edges on its pencil
+give distinct points of $(A\times B)\cap Z_p$. There are at most $n$
+outside points. Applying (1) and dividing by $n$ gives
+\[
+ \alpha^2 n\ll \alpha^{-22/3}n^{2/3}+\alpha^{-12}+1.
+\]
+The first term yields $\alpha\ll n^{-1/28}$ if it dominates. The
+second yields $\alpha\ll n^{-1/14}$ if it dominates, and
+$0<\alpha\le1$. This proves the bound of Theorem~\ref{main} for
+trisecants of a geometrically irreducible real cubic.
+
+For the general curve, factor over $\C$. Its line components contain
+at most $4d$ points of $S$ in total. A component not invariant under
+conjugation contributes real points only on its intersection with its
+conjugate, hence at most $O_d(1)$ such points in total. Lines through
+all these points contribute $O_d(n)$ by counting disjoint triples at
+each point. For each remaining line choose three of its curve points
+and one irreducible component for each. There are at most $d^3$ choices
+of the component triple. For a fixed triple, the proper-collinearity
+theorem of Raz, Sharir and de Zeeuw \cite[Theorem~6.1]{RSZ} gives
+$O_d(n^{11/6})$ lines unless the union of these components is a line
+or cubic. All chosen components have degree at least two. Three
+distinct collinear points cannot belong to one irreducible conic.
+Consequently the only exceptional case that can contribute is three
+points on the same irreducible cubic, which was treated above.
+This proves Theorem~\ref{main}.
+
+\section{Two prescribed curve points}
+
+\begin{theorem}\label{two}
+For each fixed $d$, at most
+$O_d(n^{2-1/56})$ four-point lines of a no-five-collinear real
+$n$-point set have two or more points on a given degree-at-most-$d$
+curve. The constants are uniform over all nonzero defining polynomials.
+\end{theorem}
+
+We give the details of the geometry of composing two pencils. Fix two
+geometrically irreducible plane curves $C,D$ of degrees between two
+and $d$, allowing $C=D$. Write $C^\circ,D^\circ$ for their smooth
+loci. For parameters $p,q$ outside both curves consider the triples
+\[
+ (a,b,a')\in C^\circ\times D^\circ\times C^\circ,\qquad
+ a\ne b,\quad a'\ne b,\quad p\in ab,\quad q\in ba'.
+\]
+The case $a=a'$ is included. Denote the closure of their image
+$(a,a')$ over $\C$ by $W_{pq}\subset C\times C$.
+
+\begin{lemma}\label{generic}
+Off the zero set of a nonzero polynomial in $(p,q)$ of degree $O_d(1)$
+in affine charts, $W_{pq}$ is an irreducible curve, of degree $O_d(1)$
+in the Segre embedding. For any no-five-collinear real set $P$ of
+parameters, a single such curve comes from at most $O_d(1)$ good
+ordered pairs in $P^2$. Any two distinct such curves meet in $O_d(1)$
+points.
+\end{lemma}
+
+\begin{proof}
+Work first with general complex parameters. The join map $(a,b)\mapsto
+ab$ on the product of the two smooth loci off equality is a morphism
+with dense image in the dual plane. A general line intersects both
+curves transversely, and even for equal curves one may choose distinct
+intersection points. By the Bertini irreducibility theorem for the
+inverse image of a general hyperplane under a morphism with image
+of dimension at least two \cite[Thm.~6.3(4)]{Jou}, requiring $ab$
+to pass through general $p$ cuts out an irreducible curve $Y_p$.
+Its projection to $D$ is dominant, since a general line $pb$ meets
+$C$ away from $b$. Now apply the same theorem to
+$Y_p\times C^\circ$ off $b=a'$, with join map $(a,b,a')\mapsto ba'$.
+Its image is again dense in the dual plane by dominance over $D$.
+For general $q$ the triple locus is therefore irreducible of dimension
+one. Its projection has finite fibers, since $b\in pa\cap D$, and hence
+the image closure is an irreducible curve. The projections to both
+$C$ factors have finite fibers on the triple locus and are dominant.
+On $W_{pq}$ their degrees are at most $d^2$, by first choosing $b$ on
+one line and then the other point on a second line. The Segre degree
+is at most $2d^3$ by adding the two hyperplane degrees.
+
+Also require $p\ne q$ and $pq$ transverse to the two curves, avoiding
+their singular points and, if different, their mutual intersections.
+For each $a\in C\cap pq$ choose $b\in D\cap pq$ different from $a$.
+Then $(a,b,a)$ is an allowed triple. Thus $W_{pq}$ contains at least
+two distinct points $(a,a)$ of the diagonal. It is not the diagonal,
+since a general $b$ lies off $pq$ and the lines $pb,qb$ then have no
+common point other than $b$. The diagonal of $C\times C$ has Segre
+degree $2\deg C$. Its intersection with $W_{pq}$ consequently gives a
+finite list of $O_d(1)$ candidates for the two points recovering the
+line $pq$. Each possible line contains at most four members of $P$,
+so there are at most $O_d(1)$ parameter pairs. The pairwise
+intersection bound follows from the Segre degree and B\'ezout.
+
+For clarity, the excluded algebraic conditions have uniform complexity
+even when the curve coefficients vary. In coefficient spaces of fixed
+degrees the displayed quasi-projective triple locus is one family of
+finite presentation. Fiber dimension and the number of geometric
+irreducible components have constructible level sets
+\cite[Secs.~37.27, 37.30]{Stacks}. The transversality conditions are
+constructible as well, by eliminating an intersection or tangency point.
+For fixed $C,D$, the bad parameter set is not dense by the two applications
+of Bertini (equivalently, apply the second one over the geometric
+generic first parameter). Write the bad set globally on finitely many
+affine coefficient charts as a finite union of simultaneous polynomial
+equalities and inequations. After specialization, each nonempty piece
+has at least one equality with nonzero specialized polynomial, or the
+piece would contain an open set. Multiply one such equality per piece.
+The degree of the resulting nonzero polynomial is bounded solely in
+terms of $d$. A real or imaginary part nonzero as a polynomial suffices
+on real parameters.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+Lines with three points on the original curve are covered by
+Theorem~\ref{main}. As before, discard the $O_d(n)$ lines through
+points on linear or non-real components, and through singular points
+of irreducible components. Choose and order the two curve points on
+each remaining line. There are at most $d^2$ pairs of components.
+Fix one pair $C,D$ and let the number of selected lines be
+$\alpha n^2>0$. On each choose a single outside point $p$ and write
+$(a,b,p)$ for its marked triple with $a\in C,b\in D$. Write $P$ for
+the centers and $w(p)$ for the number of lines marked at $p$.
+
+For any nonzero polynomial $F$ of fixed degree $k$, the marked lines
+at centers $p\in P\cap Z(F)$ have three points on $C\cup D\cup Z(F)$.
+Each line is marked only once. Thus Theorem~\ref{main} gives
+\[
+ \sum_{p\in P\cap Z(F)} w(p)\ll_{d,k}n^{2-1/28}.             \tag{2}
+\]
+Pair marks $(a,b,p),(a',b,q)$ having common $b$.
+Cauchy--Schwarz gives at least $\alpha^2 n^3$ ordered pairs of
+marks. For fixed $p,q,b$ there is at most one choice, since $p,b$
+determine the first recorded line and $q,b$ the second. Thus the
+contribution for fixed $p,q$ is at most $\min(w(p),w(q))$. Write
+the exceptional polynomial of Lemma~\ref{generic} as a polynomial
+in $q$ and choose a nonzero coefficient $f(p)$. The $p$ with $f(p)=0$
+contribute at most $n\sum_{f(p)=0} w(p)\ll_d n^{3-1/28}$.
+For each other $p$, the exceptional $q$ lie on a bounded-degree
+zero set, and their contribution is at most the sum of their $w(q)$,
+bounded by (2). Summing over the at most $n$ choices of $p$ bounds
+all bad contributions by $O_d(n^{3-1/28})$. For good $p,q$,
+each $(a,a')$ has at most $d$ choices of $b\in pa\cap D$. It remains
+to count incidences between the grid $(C^\circ\cap S)^2$ and the
+good labeled curves, counting only pairs with an actual real witness.
+
+There are $m\le n^2$ grid points and $k\le n^2$ distinct curves.
+Project their Segre images from $\PP^8$ to $\PP^2$ using a general
+real linear projection. It is injective on the finite grid, has
+one-dimensional image on each curve, and distinguishes all the curves.
+Indeed a general center of codimension three avoids a prescribed
+secant line and any prescribed closed subset of dimension at most two.
+For two different curves choose a complex point on the first outside
+the second. The union of the lines joining it to the second is a cone
+of dimension at most two. Avoiding this cone distinguishes the two
+images. Avoiding a secant from each individual curve prevents collapse.
+Only finitely many open conditions are imposed and real centers are
+Zariski dense. Choose an affine target chart containing all grid images
+and meeting each curve. Projection preserves incidences and bounds the
+degree of each image by $D_0=2d^3$. The distinct image curves are
+geometrically irreducible and defined over $\R$.
+
+Apply the Sharir--Zahl incidence theorem \cite[Theorem~1.3]{SZ}
+to the full projective coefficient space of real plane polynomials of
+degree at most $D_0$, of dimension $s=\binom{D_0+2}{2}-1$. Counting
+bounded label multiplicity by Lemma~\ref{generic}, the incidence
+count is
+\[
+ O_{d,\epsilon}\left(
+ m^{2s/(5s-4)} k^{(5s-6)/(5s-4)+\epsilon}
+ +m^{2/3}k^{2/3}+m+k\right).
+\]
+Since $(7s-6)/(5s-4)\le7/5$, take $\epsilon=1/40$ to bound this by
+$O_d(n^{57/20})$. Comparing with the count of paired marks gives
+\[
+ \alpha^2 n^3\ll_d
+ n^{3-1/28}+n^{57/20}.
+\]
+It follows that $\alpha\ll_d n^{-1/56}$. Summing over component
+pairs proves the theorem.
+\end{proof}
+
+\section{A necessary condition for a counterexample}
+
+\begin{corollary}\label{diffuse}
+Put $\sigma=1/224$. If Erd\H{o}s 101 fails, there are a constant
+$\delta>0$, sets $S_j$ of $n_j\to\infty$ points with no five collinear
+and at least $\delta n_j^2$ four-point lines, and subsets $T_j\subset S_j$
+with the following properties. Every nonzero plane curve of degree at
+most $j$ contains fewer than $n_j^{1-\sigma}$ points of $T_j$. All
+but at most $n_j^{2-\sigma}$ of the four-point lines of $S_j$ have
+at least three points of $T_j$.
+\end{corollary}
+
+\begin{proof}
+Failure gives some $\delta>0$ and arbitrarily large examples at that
+density. For each $j$ choose such an example of size $n$ and
+successively remove all remaining points on any degree-at-most-$j$
+curve covering at least $n^{1-\sigma}$ remaining points. There are
+at most $n^\sigma$ removals. Any line losing at least two points
+has two on the union of one or two of the removed curves. There are
+at most $n^{2\sigma}$ choices of such a union, each of degree at most
+$2j$. By Theorem~\ref{two} the number of these lines is
+$O_j(n^{2-1/56+2\sigma})=O_j(n^{2-1/112})$.
+Choose $n=n_j$ sufficiently large compared with $j$ and $n_{j-1}$
+to bound this by $n^{2-\sigma}$. The stopping condition gives the
+first assertion. In particular $T_j$ supports quadratically many
+distinct lines with at least three of its points, so $|T_j|\gg_\delta n_j$
+by counting pairs.
+\end{proof}
+
+In particular, it would suffice to prove that a set of $N$ points with
+no five collinear and $\gg N^2$ triple lines has more than
+$K N^{1-\sigma}$ points on a curve of bounded degree, for each fixed
+$K$ and a degree allowed to depend on $K$ and the density. Indeed
+$N=|T_j|\gg_\delta n_j$. Green's Problem 69 asks for a positive
+fraction on a cubic \cite[Problems~69, 71]{Green}.
+
+\begin{corollary}
+In the examples of Corollary~\ref{diffuse} there are
+$B_j\subset U_j\subset S_j$ with $|B_j|\asymp_\delta\sqrt{n_j}$
+and $\gg_\delta n_j^2$ four-point lines of $U_j$. Each member of
+$U_j\setminus B_j$ is the intersection of two distinct lines determined
+by pairs in $B_j$. For all curves $F$ of degree at most $j$,
+\[
+ |B_j\cap F|\ll_\delta |B_j|^{1-2\sigma}.
+\]
+\end{corollary}
+
+\begin{proof}
+We may choose $n=n_j$ arbitrarily large at each stage.
+Write $T=T_j$. Start with at least $\delta n^2/2$ four-point lines
+having at least three points in $T$. Successively remove any incident
+point on fewer than $\delta n/4$ remaining lines, deleting its
+incident lines. At most $\delta n^2/4$ lines are lost. At each
+remaining point $x$ choose, on every remaining line through it, a
+pair of distinct points of $T$ other than $x$. The pairs for a
+given $x$ are disjoint.
+
+Sample $B\subset T$ with independent probability $p=L/\sqrt n$ per
+point. The probability that fewer than two of the chosen pairs at a
+fixed $x$ are sampled is $\Pr[\operatorname{Bin}(\deg(x),p^2)<2]$.
+Since $\deg(x)\ge\delta n/4$, this is below $1/32$ for $L$
+sufficiently large in terms of $\delta$ and $n$ large. Take $U$ to
+be $B$ together with the points having two sampled pairs. The expected
+number of remaining lines failing to have all their points in $U$ is
+at most one eighth of their number. With probability at least $3/4$,
+at least half are kept.
+
+For uniform curve occupancy, put $h=\binom{j+2}{2}$ and take an affine
+chart containing $S_j$. The trace of a curve on $T$ is determined by
+at most $h-1$ points of that trace. In fact their degree-$j$ monomial
+evaluation vectors can be chosen to span the vectors of the trace.
+Every point of $T$ with vector in this span belongs to the trace,
+since the defining polynomial annihilates the span. There are thus
+at most $\sum_{i=0}^{h-1}\binom ni$ traces. Each has at most
+$n^{1-\sigma}$ points and contributes to $B$ a binomial variable
+of mean at most $L n^{1/2-\sigma}$. A Chernoff bound at twice this
+upper bound and a union bound give simultaneous success with probability
+tending to one for fixed $j$. Also $|T|\gg_\delta n$, so the same
+concentration bound gives $|B|\asymp_\delta\sqrt n$ with probability
+tending to one. The three events therefore have a common outcome.
+\end{proof}
+
+\subsection{Many shared centers in general position}
+
+\begin{corollary}\label{shared}
+Fix $j$ and $0<\epsilon<1$. If Erd\H{o}s 101 fails at density $\delta$,
+then for arbitrarily large $n$ there are at least
+$c_{\delta,\epsilon}\log n$ distinct centers in $T$ and at least
+$n^{2-\epsilon}$ distinct four-point lines of $S$ with the following
+property. Each of these lines has two marked points $a,b\in T$ such
+that every chosen center $z$ is off that line and both $az$ and $bz$
+are four-point lines with at least three points in $T$. For every
+$1\le e\le j$, no $\binom{e+2}{2}$ centers lie on a curve of degree
+at most $e$.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{diffuse}. Choose a triple $(a,b,c)$ in $T$ on
+each of at least $\delta n^2/2$ four-point lines. Draw the three edges
+of each triple in three separate vertex classes, each a copy of $T$.
+These designated triangles are edge-disjoint because two points
+determine their line. The triangle removal lemma \cite{Fox} gives
+at least $\eta_\delta n^3$ triangles in the resulting graph, for some
+$\eta_\delta>0$ independent of $n$. Each has its first pair $a,b$
+on one of the marked lines and its third vertex $z$ joined to them by
+edges from the other two classes. At most four choices of $z$ per
+first pair are on $ab$. Consequently there is a constant $0<\theta<1$
+depending only on $\delta$ such that at least $\theta n^2$ marked
+lines each have a witness set $W\subset T$ of size at least $\theta n$.
+Every $z\in W$ has the required two joins.
+
+Sample $k=\lfloor c\log n\rfloor$ centers independently and uniformly
+from $T$. For a fixed one of these lines, the probability that all
+centers lie in its witness set is at least $\theta^k$. Conditionally
+they are independent uniform samples from $W$. Repeated centers then
+have probability at most $\binom k2/(\theta n)$. Fix $1\le e\le j$ and
+write $h=\binom{e+2}{2}$. In any specified $h$ sample positions expose
+the monomial evaluation vectors in order. While fewer than $h$
+independent vectors have been exposed, choose a nonzero polynomial of
+degree at most $e$ annihilating their span. The probability the next
+vector lies in that span is at most $n^{1-\sigma}/|W|$. This bounds
+the probability of a first linear dependence by $h n^{-\sigma}/\theta$.
+A union bound over $\binom kh$ choices and $1\le e\le j$ tends to
+zero for fixed $j$, uniformly in $W$. Independence of those $h$
+vectors is exactly the desired curve exclusion.
+
+The expected number of lines sharing all sampled witnesses, counted
+only on samples satisfying every exclusion, is therefore at least
+$\theta n^2\theta^k/2$ for large $n$. Choose
+$c=\epsilon/(2|\log\theta|)$. This expectation exceeds
+$n^{2-\epsilon}$ for sufficiently large $n$. Some sample attains
+the bound, and its centers are distinct. The same argument with $k$
+fixed retains a positive fraction of all $n^2$ possible pairs.
+\end{proof}
+
+\section{Testing the remaining case against the lower construction}
+
+\begin{theorem}\label{lower}
+For each fixed $j\ge1$ there are arbitrarily large $N$ and planar
+sets of $N$ points with no five collinear, at least
+$N^2\exp(-O_j(\sqrt{\log N}))$ four-point lines, and at most
+$O_j(\sqrt{\log N})$ points on every curve of degree at most $j$.
+\end{theorem}
+
+\begin{proof}
+Use the even-$k$ construction of Solymosi and Stojakovi\'c at $k=4$
+\cite[Sec.~2.1]{SS}. Before projection the $n$ points belong to
+two lattice spheres in dimension $t$, of radii at most $5\cdot2^t$.
+Their estimates give $\log n\asymp t^2$ and at least
+$n^2\exp(-O(\sqrt{\log n}))$ four-point lines. A line meets the
+two spheres in at most four points.
+
+Set $h=\binom{j+2}{2}$. Choose a generic affine map to the plane which
+preserves distinct points and all collinearities, and which takes
+every $h$ affinely independent input points to points on no
+degree-at-most-$j$ curve. For the last requirement, each evaluation
+determinant is a nonzero polynomial in the map coefficients.
+Indeed an affine map can prescribe the $h$ images arbitrarily on
+an affinely independent tuple. One possible choice is the triangular
+grid $(u,v)$ with $u,v\ge0$ integers and $u+v\le j$. A polynomial
+of degree at most $j$ vanishing there is zero, by restricting to
+$v=0$, dividing by $v$, and inducting on the translated smaller grid.
+There are only finitely many determinants to keep nonzero.
+
+The preimages of the points on any degree-at-most-$j$ curve span an
+affine flat of dimension at most $h-2$ (with the empty trace omitted).
+A flat of dimension $r$ admits an injective projection onto $r$ of
+the original coordinate axes. Since every integer coordinate has
+$O(2^t)$ possible values, each curve trace has size at most
+$\exp(A_j\sqrt{\log n})$ for a constant $A_j$. There are at most
+$\sum_{i=0}^{h-1}\binom ni$ such traces by the evaluation-vector
+argument above.
+
+Thin the projected set independently at rate
+$p=\exp(-(A_j+2)\sqrt{\log n})$. Each trace has expected occupancy
+at most $\exp(-2\sqrt{\log n})$. For $u=\lceil(h+2)\sqrt{\log n}\rceil$,
+the probability a given trace contains at least $u$ selected points
+is at most $(p|\mathrm{trace}|)^u$, by counting $u$-subsets.
+The probability that any trace violates the bound is $O_j(n^{-3})$.
+Also the sampled size is between $pn/2$ and $2pn$ except with
+probability $\exp(-\Omega(pn))$. The expected number of surviving
+four-point lines is $p^4$ times the original number, which equals or
+exceeds $n^2\exp(-O_j(\sqrt{\log n}))$. The two failure events contribute
+at most $n^2$ times their combined probability to this expectation.
+Some successful sample therefore retains at least half the displayed
+lower bound. Its size $N\asymp pn$ satisfies $\log N\sim\log n$,
+which gives the claimed form of the estimates.
+\end{proof}
+
+Thus even the logarithmic occupancy bound in Theorem~\ref{lower}
+allows more four-point lines than $N^{2-\epsilon}$ for every fixed
+$\epsilon>0$ and sufficiently large examples. A uniform $o(N^2)$
+bound at positive density remains compatible with these examples.
+Green asks about a constant bound on cubic occupancy at the same lower
+bound scale \cite[comments on Problem~71]{Green}.
+
+\begin{corollary}
+The lower bound and the curve occupancy in Theorem~\ref{lower} also
+hold with at least $\exp(\tfrac12\sqrt{\log N})$ shared centers.
+Each of these centers is joined to all four points of every line
+in the stated lower bound by four-point lines. The centers satisfy
+all the general-position conditions of Corollary~\ref{shared}.
+\end{corollary}
+
+\begin{proof}
+Begin with an $m$-point set $A$ from Theorem~\ref{lower}. Adjoin
+$k=\lfloor\exp(\sqrt{\log m})\rfloor$ centers with affine coordinates
+algebraically independent over the field generated over $\mathbb Q$
+by the coordinates of $A$. They satisfy the required evaluation
+determinants by the triangular-grid argument. Every join of a center
+to a point of $A$ contains only these two points of the enlarged set,
+and the $km$ such joins are distinct. These facts follow by avoiding
+the finitely many nonzero collinearity determinants involving centers.
+On each join add two points with affine line parameters algebraically
+independent, jointly, over the field $K$ of the old points and centers.
+This gives exactly four points on every such join and preserves the
+cap on all lines. Indeed, adding each new point in turn avoids the
+intersection of its supporting line with every other line determined
+by two earlier points. Those finitely many intersection parameters
+belong to the field of the earlier coordinates. It also avoids every
+other prescribed join, all of which were determined before this step.
+
+For a degree-at-most-$j$ curve, normalize one defining coefficient
+to one. The field generated by its coefficients over $K$ has
+transcendence degree at most $\binom{j+2}{2}-1$. Each new point on
+that curve whose supporting line is not a component has its line
+parameter algebraic over this field. Their number is bounded by the
+same transcendence degree, by independence over $K$. At most $j$
+supporting lines are components and each adds two points. The curve
+also contains at most $O_j(\sqrt{\log m})$ old points and fewer than
+$\binom{j+2}{2}$ centers. This gives the occupancy bound. Finally
+$N=m+k+2km$, so $\log N=\log m+O(\sqrt{\log m})$. All original
+four-point lines survive, giving the stated count and center size.
+The only additional four-point lines are the $km$ prescribed joins.
+The total number divided by $N^2$ is $O(k^{-2}+(km)^{-1})$ and
+tends to zero in this construction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CL} T. M. Chan and M. Lewenstein, \emph{Clustered integer
+3SUM via additive combinatorics}, Theorem 2.1, arXiv:1502.05204.
+\bibitem{Fox} J. Fox, \emph{A new proof of the graph removal lemma},
+Annals of Mathematics 174 (2011), 561--579.
+\bibitem{GT} B. Green and T. Tao, \emph{On sets defining few ordinary
+lines}, Section 2, arXiv:1208.4714.
+\bibitem{Green} B. Green, \emph{100 open problems}, Problems 69 and 71.
+\bibitem{Jou} J.-P. Jouanolou, \emph{Th\'eor\`emes de Bertini et
+applications}, Progress in Mathematics 42, Theorem 6.3(4).
+\bibitem{RSZ} O. E. Raz, M. Sharir and F. de Zeeuw,
+\emph{Polynomials vanishing on Cartesian products: the Elekes--Szab\'o
+theorem revisited}, Theorem 6.1, arXiv:1504.05012.
+\bibitem{Stacks} The Stacks Project, \emph{More on Morphisms},
+Sections 37.27 and 37.30.
+\bibitem{SS} J. Solymosi and M. Stojakovi\'c, \emph{Many collinear
+$k$-tuples with no $k+1$ collinear points}, Section 2.1, arXiv:1107.0327.
+\bibitem{SZ} M. Sharir and J. Zahl, \emph{Cutting algebraic curves
+into pseudo-segments and applications}, Theorem 1.3, arXiv:1604.07877.
+\end{thebibliography}
+\end{document}

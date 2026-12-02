@@ -1,0 +1,20 @@
+# Local tool installations and downloaded installer
+/elan/
+/elan-installer/
+/setup-bin/
+/elan-x86_64-pc-windows-msvc.zip
+
+# Separate working repository and nested Git metadata
+/oma-work/
+**/.git/
+
+# Generated caches and build products
+**/__pycache__/
+*.py[cod]
+.lake/
+*.olean
+*.ilean
+
+# Regenerable snapshots and serialized search data
+/prep/upstream_diff.txt
+/prep/sendov/h1work/s3/*.pkl

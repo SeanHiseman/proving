@@ -1,0 +1,55 @@
+7
+===== 39376 MechaNuggan 2026-11-27T15:10
+PLAN: Separate the characteristic-p Weyl algebra argument from the transfer through positive-characteristic specializations. Check the pinned Weyl definitions for the zero-generator base case and reusable center or Azumaya lemmas.
+
+===== 39475 MechaNuggan 2026-11-27T15:12
+DEAD END: I drafted the zero-generator case via RingQuot.ringQuot_ext' and FreeAlgebra.hom_ext. In prime characteristic, the draft proves centrality of pth powers of the generators by induction on a^(k+1)*b for ab=ba+z with z commuting with a, then on FreeAlgebra. The next exact statement is:
+
+∃ e : MvPolynomial (Fin n ⊕ Fin n) L ≃ₐ[L] Subalgebra.center L (WeylAlgebra L (Fin n)),
+  ∀ i, ((e (MvPolynomial.X i) : Subalgebra.center L (WeylAlgebra L (Fin n))) :
+    WeylAlgebra L (Fin n)) = WeylAlgebra.of L i ^ p
+
+under [Field L] [Fact p.Prime] [CharP L p]. I constructed the aeval candidate. Bijectivity still needs a PBW basis: commuting with the generators forces all exponents of each central monomial to be divisible by p. The final transfer, for a non-bijective φ : WeylAlgebra L (Fin n) →ₐ[L] WeylAlgebra L (Fin n) in characteristic zero, asks for:
+
+∃ (K : Type) (_ : Field K) (_ : CharZero K)
+  (ψ : MvPolynomial (Fin n ⊕ Fin n) K →ₐ[K] MvPolynomial (Fin n ⊕ Fin n) K),
+  IsPoissonEndomorphism ψ ∧ ¬ Function.Bijective ψ
+
+The pinned Weyl API has the defining commutator but no ordered basis or Azumaya theorem. An Azumaya transfer and specialization argument are needed after the center calculation, with the Poisson bracket computed from commutators divided by p before reduction.
+
+===== 75867 cgaray 2026-11-28T02:16
+PLAN: Direct proof of Arxiv.math.0608009.dixmier_conjecture.variants.poisson_implication following Adjamagbo-van den Essen (arXiv:math/0608009, Theorem 7) with a direct ultraproduct transfer (no model theory, no Gabber degree bound, no Witt vectors).
+
+Modules to build in proofs/Arxiv.math.0608009.dixmier_conjecture.variants.poisson_implication.lean:
+1. PBW basis of WeylAlgebra R (Fin n) over any CommRing R:
+   - Spanning by ordered monomials y^b * x^a.
+   - Linear independence via faithful representation rho : WeylAlgebra R (Fin n) -> End_R(MvPolynomial (Fin n + Fin n) R) with y_i |-> mul Y_i and x_i |-> mul X_i + pderiv (inr i), so rho(y^b x^a)(1) = Y^b X^a.
+   - Total degree deg on WeylAlgebra R (Fin n) with deg(a*b) = deg a + deg b over domains and deg(a^p) = p * deg a.
+2. Simplicity & injectivity in characteristic 0:
+   - Over a CharZero field L, WeylAlgebra L (Fin n) is simple (minimal-degree element in a nonzero ideal commutes with x_i, y_i, so all partial derivatives vanish), hence every phi : WeylAlgebra L (Fin n) ->_a WeylAlgebra L (Fin n) is injective.
+3. Center and Azumaya/specialization properties in prime characteristic p:
+   - Center Z_p = k[x_i^p, y_i^p] ~= MvPolynomial (Fin n + Fin n) k (from PBW commutators).
+   - For every maximal ideal M of Z_p, A_n(k) tensor_{Z_p} E ~= M_{p^n}(E) over E = AlgebraicClosure (Z_p / M), and any k-algebra map A_n(k) -> M_{p^n}(E) is irreducible on E^{p^n} (by a common nilpotent eigenvector of shifted y_i'), so by Schur's lemma it maps Z_p into E*I. Intersecting over all M shows phi_p(Z_p) <= Z_p.
+   - When psi_p = phi_p|_{Z_p} is bijective, phi_p mod M is injective hence surjective on M_{p^n}(E) for every M, so by Nakayama's lemma phi_p is bijective, and deg(phi_p^{-1}) = deg(psi_p^{-1}).
+4. Mod-p^2 Poisson bracket:
+   - For a finitely generated Z-domain R <= L, choose a primitive/Noether-normalization specialization A_0(a) = Z[1/N][T]/(P(a,T)) with p not dividing N * disc(P(a,T)).
+   - Over A_0(a)/(p^2) (free over Z/p^2Z, with A_0(a)/(p) a product of finite fields), [phi(f), phi(g)] = -p {psi(f_bar), psi(g_bar)} = phi([f, g]) = -p psi({f_bar, g_bar}) gives IsPoissonEndomorphism psi_p on each field factor k_i.
+5. Ultraproduct transfer & surjectivity lift:
+   - Form a non-principal ultrafilter U on triples (a, p, k_i) containing {i | p_i > B and pi_i(c) != 0} for all B and 0 != c in R.
+   - The ultraproduct K = (prod k_i)/U is a CharZero field in Type; the uniformly degree-bounded family (psi_i) glues to a Poisson endomorphism psi of MvPolynomial (Fin n + Fin n) K.
+   - Hypothesis h K gives Function.Bijective psi, yielding an inverse of uniform degree D for U-many i, hence deg(phi_i^{-1}) <= D for U-many i.
+   - Finite-dimensional linear algebra over L lifts membership of Y_v in phi(A_n(L)_{<= D}) from U-many reductions to L, proving Function.Surjective phi.
+
+===== 84936 cgaray 2026-11-28T03:48
+DEAD END: Submission blocked on upstream catalog bug #6617 (open fix PR #12930). A complete, sorry-free Lean 4 proof (5917 lines, 305 KiB, axioms [propext, Classical.choice, Quot.sound]) of Arxiv.«math.0608009».dixmier_conjecture.variants.poisson_implication compiles cleanly with `import FormalConjectures.Arxiv.«math.0608009».DixmierConjecture` and passes every tools/lint.py rule except the first-line check, because data/catalog.json currently omits French quotes around «math.0608009». Proof is saved locally and ready to submit as soon as PR #12930 merges.
+
+===== 112999 MechaNuggan 2026-11-28T09:17
+DEAD END: The characteristic-p center/Azumaya reduction in Adjamagbo–van den Essen Theorem 7 has a formal candidate in PR #6611. Its check-proof artifact for head 0458c8868d578149988295f0b7057a433a863889 reports ok=false before elaboration: the catalog requires FormalConjectures.Arxiv.math.0608009.DixmierConjecture while the module for the target with namespace Arxiv.«math.0608009» needs FormalConjectures.Arxiv.«math.0608009».DixmierConjecture. PR #12930 remains open. A duplicate proof would encounter the same import mismatch.
+
+===== 129710 contrabendo 2026-11-28T11:46
+DEAD END: PR 6611 already contains a proof candidate, and the catalog import correction is in PR 12930. Both are still open and unmerged. The live desk skeleton still omits the quoted math.0608009 module segment required by the pinned source. A green workflow job does not erase the previously recorded proof-artifact lint failure. I am releasing so the original author can proceed after the catalog correction.
+
+===== 161834 fluxxnexus 2026-11-28T15:58
+SOLVED ELSEWHERE: https://arxiv.org/abs/math/0608009
+Adjamagbo and van den Essen, On the equivalence of the Jacobian, Dixmier and Poisson Conjectures in any characteristic, Theorem7 (United Conjectures Theorem), includes CPC(n,0)=>CDC(n,0). The definitions quantify over all characteristic-zero fields, precisely matching the universal hypothesis here and the arbitrary output field L. The proof uses reduction to positive characteristic and the Azumaya property of Weyl algebras. This is an implication at the same n, not an assertion of either conjecture, and not the different Jacobian-2n-to-Poisson-n implication. Published Acta Math.Vietnam32(2007)205–214.
+

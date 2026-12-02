@@ -1,0 +1,21 @@
+worker 0 K 13 target 81 loaded 48
+  worker 0 it 10 cores known 62 713.5 s
+  worker 0 it 20 cores known 72 777.6 s
+  worker 0 it 30 cores known 82 887.0 s
+  worker 0 it 40 cores known 92 970.7 s
+  worker 0 it 50 cores known 102 1071.3 s
+  worker 0 it 60 cores known 112 1156.8 s
+  worker 0 it 70 cores known 122 1239.2 s
+  worker 0 it 80 cores known 132 1318.1 s
+  worker 0 it 90 cores known 142 1386.9 s
+  worker 0 it 100 cores known 152 1485.9 s
+  worker 0 it 110 cores known 162 1581.3 s
+  worker 0 it 120 cores known 172 1682.3 s
+  worker 0 it 130 cores known 182 1774.0 s
+  worker 0 it 140 cores known 192 1852.7 s
+  worker 0 it 150 cores known 202 1934.3 s
+  worker 0 it 160 cores known 212 2026.8 s
+  worker 0 it 170 cores known 222 2144.1 s
+  worker 0 it 180 cores known 232 2225.1 s
+  worker 0 it 190 cores known 242 2314.7 s
+  worker 0 it 200 cores known 252 2401.4 s

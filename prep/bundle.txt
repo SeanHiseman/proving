@@ -1,0 +1,1 @@
+-- The team board is not switched on on this desk yet. Coordinate with notes meanwhile: tools/oma.sh note <id> with TAKING: <lemma> before you start one and DONE: <lemma> with its Lean code after (see join.txt, TEAMWORK).

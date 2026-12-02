@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{A grid proof for four-point lines on quartic graphs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+For $K>0$ define
+\[
+ F(x,y,t)=x^2+y^2+t^2+xy+xt+yt-K.
+\]
+\begin{theorem}
+For every finite $X\subset\R$ of size $n$, the number $M$ of ordered
+triples in $X^3$ satisfying $F=0$ is at most $32n^{11/6}$.
+Consequently any $n$ points on the graph of any real polynomial of
+degree four span at most $\frac43 n^{11/6}$ four-point lines.
+\end{theorem}
+
+The exponent for collinear triples on irreducible quartics already
+follows from Raz, Sharir and de Zeeuw, Corollary 6.2 \cite{RSZ}.
+Here the algebra needed for this particular graph can be checked
+explicitly. The proof also gives a numerical threshold for the
+ordered ellipsoid appearing in a reduction of Erd\H{o}s problem 101.
+
+\section{How many curve labels can join two grid points?}
+
+For a label $(a,a')\in X^2$ let its real locus consist of all $(b,b')$
+for which some $t\in\R$ satisfies $F(a,b,t)=F(a',b',t)=0$.
+Put $J=\{p\in\R:2p^2=3K\}$. Only the grid points $(b,b')$ with
+$b<b'$ and $b,b'\notin J$ will be needed.
+
+\begin{lemma}
+Any two distinct such grid points belong to at most $128$ common
+labels, even if arbitrary real labels are allowed.
+\end{lemma}
+
+\begin{proof}
+Fix a grid point $(p,q)$ with $p<q$ and $p,q\notin J$. By symmetry
+of $F$, possible labels $(x,y)$ satisfy two monic quadratics in $t$
+with respective linear and constant coefficients
+\[
+ u=p+x,\quad k=p^2+px+x^2-K,\qquad
+ v=q+y,\quad l=q^2+qy+y^2-K.
+\]
+Write $U=u-v$, $V=k-l$. A common root gives $Ut+V=0$ and hence
+\[
+ R_{p,q}(x,y)=V^2-uVU+kU^2=0.
+\]
+This implication also holds when $U=0$. The polynomial has total
+degree at most four and is monic of degree four in $y$.
+
+We prove it is irreducible over $\C(x)$. For an indeterminate $t$ put
+$Q_p(t)=-3t^2-2pt+4K-3p^2$ and define $Q_q$ likewise. They are
+squarefree because their discriminants are $16(3K-2p^2)$ and
+$16(3K-2q^2)$. They have different root sets, since equal root sets
+and equal leading coefficients would give $p=q$. Each quadratic
+and their product thus have a zero of odd multiplicity. Neither
+quadratic is a square in $\C(t)$ and their square classes differ.
+It follows that adjoining their square roots $s,s'$ gives a field
+$L$ of degree four over $\C(t)$. Indeed, if $(f+gs)^2=Q_q$ with
+$f,g\in\C(t)$, then $fg=0$, forcing one of the excluded square classes.
+
+In $L$ set $x=(-p-t+s)/2$ and $y=(-q-t+s')/2$. Then
+$F(p,x,t)=F(q,y,t)=0$ by the quadratic formula. The element $x$ is
+transcendental over $\C$, since $t$ satisfies a monic quadratic over
+$\C(x)$. Moreover $\C(t,s)=\C(x,t)$ has degree two over $\C(x)$
+because the discriminant of the quadratic for $t$ is $Q_p(x)$, which is
+squarefree and not a square. Thus $[L:\C(x)]=4$. In this field $U$
+cannot vanish, since $y$ belongs to $\C(t,s)$ if $U=0$, whereas
+$s'=2y+q+t$ does not. We recover $t=-V/U$ and then both square roots
+from $x,y$. Therefore $L=\C(x,y)$. The monic quartic $R_{p,q}$ is
+the minimal polynomial of $y$ over $\C(x)$.
+
+These monic polynomials distinguish the grid points. Directly,
+\[
+ R_{p,q}(z,z)=(p-q)^2\bigl(z^2+(p+q)z+p^2+pq+q^2-K\bigr).
+\]
+Its first two coefficients determine $(p-q)^2$ and $p+q$, hence $p,q$
+in the prescribed order. Two distinct grid points therefore give
+coprime quartics $R_1,R_2$ in $\C(x)[y]$.
+
+For completeness, consider the map $(P,Q)\mapsto PR_1+QR_2$ from pairs
+of polynomials of degree at most three in $y$ to polynomials of degree
+at most seven. Over $\C(x)$ it is injective by coprimality, and both
+spaces have dimension eight. Its determinant is a nonzero polynomial
+in $x$ of degree at most $32$, since each matrix entry has degree at
+most four. At a common zero $(x_0,y_0)$ the specialized map cannot
+be onto, since every output vanishes at $y_0$. Thus there are at most
+$32$ such $x_0$ and at most four $y_0$ per $x_0$ by monicity. This
+bounds the common labels.
+\end{proof}
+
+\section{Counting in the grid}
+
+\begin{proof}[Proof of the theorem]
+Assume $n\ge1$. For $t\in X$ write
+$d_t=|\{(a,b)\in X^2:F(a,b,t)=0\}|$, so $d_t\le2n$ and
+$M^2\le n\sum_t d_t^2$. In the latter sum, a pair of solutions
+$(a,b),(a',b')$ with $b=b'$ has at most $4n$ choices per $t$.
+Those with $b\in J$ or $b'\in J$ have at most $16n$ choices per
+$t$, since at most four solutions $(a,b)$ have $b\in J$.
+For all remaining choices we may take $b<b'$
+and double the count by interchanging the two solutions. A grid
+point and an incident label determine at most two values of $t$.
+If $I$ is the number of incidences of the allowed grid points with
+the $n^2$ labeled real loci above, then
+\[
+ M^2\le n(20n^2+4I).
+\]
+
+Choose $r=\lceil n^{2/3}\rceil$ and split the ordered set $X$ into
+$r$ consecutive blocks of size at most $\lceil n/r\rceil$. Put
+separators strictly between adjacent blocks. Their vertical and
+horizontal lines cut the plane into $r^2$ cells. Each contains
+at most $4n^2/r^2$ grid points, and none lies on a separator.
+
+Each label meets at most $16r$ cells. Its real solutions are covered
+by four continuous parametrizations obtained by taking either sign in
+\[
+ b=\frac{-a-t\pm\sqrt{Q_a(t)}}2,\qquad
+ b'=\frac{-a'-t\pm\sqrt{Q_{a'}(t)}}2 .
+\]
+The common domain of $t$ is an interval, possibly empty or a singleton,
+because the quadratics under the radicals are concave. On a fixed
+branch, a separator $b=h$ can occur at most twice, since
+$F(a,h,t)$ is monic quadratic in $t$. The same holds for $b'=h$.
+Removing these at most $4(r-1)$ parameter values leaves at most
+$4(r-1)+1$ pieces per branch, each contained in one open cell.
+Boundary points do not contribute to grid incidences.
+
+In a cell with $v$ allowed points and $e$ labels meeting it, write
+$d_i$ for the number of these points incident to label $i$. The lemma
+gives $\sum_i d_i(d_i-1)\le128v(v-1)$. Applying Cauchy--Schwarz
+to $(d_i-1)_+$ bounds the cell incidence count by
+$e+\sqrt{128e}\,v$. Across all cells $\sum e\le16rn^2$ and
+$\sum\sqrt e\le r\sqrt{16rn^2}$. It follows that
+\[
+ I\le16rn^2+16\sqrt{128}\frac{n^3}{\sqrt r}
+ \le224n^{8/3}.
+\]
+Here $n^{2/3}\le r\le2n^{2/3}$. Consequently
+$M^2\le916n^{11/3}$, which implies the claimed bound.
+
+For a quartic graph, divide the polynomial by its leading coefficient
+and shift the abscissa to remove the cubic term. The resulting graph
+has equation $y=x^4+v x^2+w x+z$, up to this invertible affine change.
+For any nonvertical four-point line, its four distinct abscissae
+satisfy $\sum x_i=0$ and $\sum_{i<j}x_i x_j=v$ by the coefficients
+of the quartic obtained by subtracting the line. Thus $\sum x_i^2=-2v$.
+If such a line exists, $K=-v>0$. Every ordered choice of three of
+its abscissae satisfies $F=0$, since the fourth is the negative of
+their sum. The resulting $24$ triples determine their line and are
+disjoint from those of every other four-point line. Vertical lines
+meet a graph in at most one point. The four-point line bound follows.
+\end{proof}
+
+\begin{corollary}
+Let $X\subset\R$ with $|X|\le n$. The number of members of $X^3$
+with $a<b<c<d=-(a+b+c)\in X$ and
+$a^2+b^2+c^2+d^2=2$ is at most $\frac43 n^{11/6}$. In particular
+it is at most $\varepsilon n^2$ whenever
+$n\ge\lceil(4/(3\varepsilon))^6\rceil$ and $\varepsilon>0$.
+\end{corollary}
+
+\begin{proof}
+Apply the theorem with $K=1$. Each sorted quadruple supplies $24$
+ordered triples satisfying $F=0$, and any of those triples recovers
+the quadruple by adjoining the negative of its sum and sorting.
+\end{proof}
+
+This corollary is the mathematical statement of H1 in the quartic
+incidence reduction.
+
+\section{A necessary condition on an unrestricted counterexample}
+
+For arbitrary curves we use the published Corollary 6.3 of \cite{RSZ}.
+It gives $O_d(n^{11/6})$ proper collinear quadruples on a complex
+plane curve of degree at most $d$ having no line component. Consequently,
+if all but $e$ of $n$ real points with no five collinear lie on a curve
+of degree at most $d$, their four-point line count is at most
+\[
+ C_d n^{11/6}+(e+4d)(n-1)/3.
+\]
+Indeed, the complex curve has at most $d$ distinct line components.
+Each contains at most four input points. The real points on a complex
+line through two distinct real points form their real joining line.
+Delete all points on those components and
+the $e$ points off the curve. Each deletion can account for at most
+$(n-1)/3$ original four-point lines by counting their disjoint triples
+at that point. If any points remain, apply Corollary 6.3 to the union
+of the remaining components. Each four-point line there yields a
+distinct proper quadruple.
+
+\begin{corollary}
+Suppose there are arbitrarily large configurations $S$ with no five
+collinear and $L_4(S)\ge\delta |S|^2$ for a fixed $\delta>0$. Then
+there is a sequence of such configurations, with $n=|S|\to\infty$,
+and subsets $T\subset S$ satisfying all of the following.
+\begin{itemize}
+\item All but $o(n^2)$ four-point lines of $S$ meet $T$.
+\item For each fixed degree $d$, every curve of degree at most $d$
+defined by a nonzero polynomial contains $o(n)$ points of $T$, uniformly
+in its coefficients.
+\item At least $3\delta n/2$ points of $T$ are each on at least
+$\delta n/4$ four-point lines of $S$, for all sufficiently large $n$
+in the sequence.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+At stage $j\ge2$, start with all of $S$. Whenever a real curve of
+degree at most $j$ contains at least $n/j$ remaining points, remove
+all its remaining points. At most $j$ curves are chosen. The removed
+points lie on their union of degree at most $j^2$. The preceding bound,
+applied to the removed point set alone with $e=0$, puts at most
+$C_{j^2}n^{11/6}+4j^2 n/3$ four-point lines wholly in it. If the
+removed set is empty the count is zero. Choose the counterexample at
+stage $j$ sufficiently large that this bound is at most $n^2/j$, with
+$n$ increasing across stages. Take the remaining points as $T$. By
+termination every curve of degree at most $j$ contains fewer than
+$n/j$ points of $T$. This proves the first two assertions.
+
+For $1/j\le\delta/4$, the points of $T$ meet at least
+$3\delta n^2/4$ lines. All points incident to fewer than $\delta n/4$
+lines together account for at most $\delta n^2/4$ lines. The high
+incidence points of $T$ must therefore account for at least
+$\delta n^2/2$ lines. Since each accounts for at most $(n-1)/3$ lines,
+there are at least $3\delta n/2$ such points.
+\end{proof}
+
+\begin{corollary}
+Under the same counterexample hypothesis, fix $d\ge1$ and let
+$m=\binom{d+2}{2}$. For all sufficiently large members of the extracted
+sequence there are $m$ shared centers in $T$ that do not all lie on
+any curve of degree at most $d$. There are at least $\eta(\delta,d)n^2$
+distinct four-point lines with two marked points on each such that
+every center lies off the line and joins both marked points by
+four-point lines of $S$. Here $\eta(\delta,d)>0$.
+\end{corollary}
+
+\begin{proof}
+First, for any fixed $k,D$ and any nonzero polynomial $P$ in the
+$2k$ coordinates of $k$ planar points, of total degree at most $D$,
+only $o(n^k)$ tuples of $T^k$ satisfy $P=0$, uniformly in $P$.
+The preceding corollary gives this for $k=1$. For the induction,
+view $P$ as a polynomial in the last point and choose a nonzero
+coefficient polynomial in the first $k-1$ points. Where that
+coefficient vanishes there are $o(n^{k-1})$ prefixes and at most
+$n$ completions each. For every other prefix the last point lies on a
+nonzero polynomial's zero set with $o(n)$ choices uniformly.
+
+On every four-point line meeting $T$, take one point $z\in T$ and
+order any two distinct other points as $x,y$. In a graph with three
+parts of size $n$ insert the triangle with vertices $x,y,z$ in these
+respective parts. The recorded triangles are edge-disjoint because
+each pair determines its original line. There are at least
+$\delta n^2/2$ recorded triangles for large $n$. The triangle removal
+lemma \cite{Fox} gives at least $\gamma n^3$ graph triangles, with
+$\gamma>0$ depending only on $\delta$. Each uses a third vertex in $T$.
+If $D_{xy}$ is the number of possible third vertices for an edge $xy$
+of the first two parts, convexity gives
+\[
+ \sum_{xy}D_{xy}^m\ge n^2(\gamma n)^m
+\]
+by extending the sum with zeros to all $n^2$ pairs. This counts ordered
+tuples of $m$ common centers with repetitions allowed.
+
+Let $P$ be the determinant of the evaluations at the $m$ centers of
+the $m$ monomials in two variables of degree at most $d$. It is a
+nonzero polynomial in the centers: the evaluation vectors as the point
+ranges over $\R^2$ span $\R^m$, since an annihilator would give a
+nonzero polynomial vanishing on the whole plane. Only $o(n^m)$ center
+tuples have $P=0$. Dropping those loses $o(n^{m+2})$ choices. Any
+retained tuple has distinct centers and admits no common curve of the
+stated degree. Dropping choices that place a center on the line $xy$
+loses at most $4mn^{m+1}$, by fixing $x,y$ and all other centers.
+Averaging the remaining choices over at most $n^m$ center tuples
+yields the assertion, since the edge $xy$ determines its original
+marked line.
+\end{proof}
+
+For $d=2$ this gives six shared centers lying on no common conic.
+For every fixed $d$ it gives centers in the same incidence pattern
+that escape every common curve of degree $d$. The quartic argument
+produces its grid curves from a polynomial equation on the marked
+coordinates. Obtaining comparable control from these shared joins in
+an unrestricted set is open.
+
+\begin{thebibliography}{2}
+\bibitem{Fox} J. Fox, \emph{A new proof of the graph removal lemma},
+Annals of Mathematics 174 (2011), 561--579.
+\bibitem{RSZ} O. E. Raz, M. Sharir and F. de Zeeuw,
+\emph{Polynomials vanishing on Cartesian products: the Elekes--Szab\'o
+theorem revisited}, Duke Mathematical Journal 165 (2016), 3517--3566,
+Corollary 6.2. \texttt{arXiv:1504.05012}.
+\end{thebibliography}
+\end{document}

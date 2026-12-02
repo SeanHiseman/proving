@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\title{Parallel lines, Cartesian products, and local ratios in Erd\H{o}s problem 101}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Write $L_4(S)$ for the number of lines containing exactly four points of a
+finite set $S\subset\R^2$. We assume that no five points of $S$ are
+collinear. Erd\H{o}s problem 101 asks whether $L_4(S)/|S|^2$ tends to
+zero uniformly over such sets. The following results reduce that question
+to configurations with prescribed parallel lines and establish the desired
+upper bound for generic projections of products of two growing sets.
+They also bound the number of lines that can use prescribed division
+ratios, even when the ratios vary from point to point.
+The asymptotic upper bound in the reduced problem is open.
+
+\section{An equivalent restricted problem}
+
+\begin{theorem}
+For every $m\ge1$ and every finite $S\subset\R^2$ as above, there is a
+finite $U\subset\R^2$ with no five collinear such that
+\[
+  |U|=3^m|S|,\qquad L_4(U)=3^mL_4(S).
+\]
+There are $m$ distinct directions such that every line in any of those
+directions meeting $U$ contains exactly three points of $U$. For $m=2$,
+coordinates can be chosen so that $U$ is a disjoint union of translates of
+$\{0,1,2\}^2$ and every occupied row and column contains exactly three points.
+\end{theorem}
+
+\begin{proof}
+Let $D=\{0,1,2\}^m$ and $E=S\times D\subset\R^{2+m}$. Every line in
+$\R^m$ meets $D$ in at most three points, since some coordinate is
+nonconstant on the line. A line carrying four points of $E$ must project to a
+single point $d$ of $D$. Otherwise its projection onto the last $m$
+coordinates is injective along the line and gives four collinear points
+of $D$. In the layer $S\times\{d\}$, the lines of four points correspond
+exactly to the four-point lines of $S$. This proves the required count
+in $E$ and also rules out five collinear points there.
+
+Choose a linear map $A:\R^{2+m}\to\R^2$ that is injective on $E$ and
+carries every noncollinear triple of $E$ to a noncollinear triple.
+Also require the images of the last $m$ coordinate vectors to be nonzero
+and pairwise nonparallel. Such an $A$ exists. A collision for two distinct
+points $x,y$ is the zero set of the nonzero polynomial $\|A(x-y)\|^2$ in
+the entries of $A$. For independent differences $y-x,z-x$, the polynomial
+$\det(A(y-x),A(z-x))$ is nonzero because a linear map can send those
+differences to the two standard basis vectors. The same argument gives the
+direction conditions. A finite product of nonzero real polynomials is
+nonzero and thus cannot vanish everywhere.
+
+Set $U=A(E)$. A third image point lies on the line through two distinct
+image points exactly when the corresponding three source points are
+collinear. Consequently all four-point lines survive with their complete
+point sets and none are created. For each $s\in S$, $d\in D$ and
+$1\le i\le m$, varying $d_i$ gives three image points on a line in the
+$i$th prescribed direction through $A(s,d)$. A fourth point on this line
+would give a source line of four points with varying $D$-coordinate,
+which has just been ruled out. When $m=2$, take the two independent
+image directions with their actual step vectors as a coordinate basis.
+Each layer $\{s\}\times D$ then gives a translate of the stated grid.
+\end{proof}
+
+\begin{corollary}
+For any fixed $m\ge1$, a uniform $o(|U|^2)$ bound for sets with the $m$
+prescribed directions of the theorem would prove Erd\H{o}s 101. In
+particular, it suffices to treat the stated disjoint translates of the
+three-by-three grid.
+\end{corollary}
+
+\begin{proof}
+For each nonempty input $S$, the construction gives
+\[
+  \frac{L_4(S)}{|S|^2}=3^m\frac{L_4(U)}{|U|^2}.
+\]
+The factor is fixed as $|S|$ grows. The converse follows by restriction.
+\end{proof}
+
+\section{Two directions obtained from the original configuration}
+
+There is a second way to obtain three-point rows and columns, which
+retains incidences of the original configuration. Fix $\delta>0$ and
+a family $\mathcal F$ of at least $\delta n^2$ four-point lines on
+$S$, where $n=|S|$ is sufficiently large. Mark any two of the four
+points on each line. Apply the theorem \texttt{shared\_centers} in
+\texttt{Erdos101CommonNeighbors.lean} with the same marked pair in
+both positions. It gives two distinct points $p,q\in S$ and a
+subfamily of at least $\eta(\delta)n^2$ lines. On each such line
+both marked points are joined to both $p$ and $q$ by lines of
+$\mathcal F$, and $p,q$ lie off the marked line.
+
+Delete $S\cap pq$, which contains at most four points, and use $pq$
+as the line at infinity. At most $4(n-1)/3$ marked lines lose an
+incident point because the four-point lines through one deleted point use
+disjoint triples of the other $n-1$ points. Thus at least
+$\eta(\delta)n^2-4(n-1)/3$ marked lines retain all four points.
+
+For an explicit chart write $[p,q,z]=\det(q-p,z-p)$ and choose a coordinate
+$j$ for which $p_j\ne q_j$. On the complement of $pq$, use
+\[
+  f(z)=\left(\frac{z_j-p_j}{[p,q,z]},
+             \frac{z_j-q_j}{[p,q,z]}\right).
+\]
+In homogeneous coordinates its three rows are the linear forms
+$z_j-p_j$, $z_j-q_j$, and $[p,q,z]$ after homogenization. Their
+determinant is $(q_j-p_j)^2$. Hence the chart is injective and
+preserves and reflects collinearity off the deleted line. Equality of
+the first coordinate of $f(z)$ and $f(w)$ is equivalent to
+$[p,z,w]=0$, by cross multiplication. Equality of the second is
+equivalent to $[q,z,w]=0$. Each such line in the $p$-pencil loses only
+$p$, and each in the $q$-pencil loses only $q$. Every surviving marked
+line therefore has two points which each lie on a row and a column of
+exactly three points in the new chart. The four supporting lines for
+these two points came from the specified family $\mathcal F$.
+
+The first construction shows why proving only that three-point fibers
+exist cannot complete the density argument. Even every point can have
+such fibers in any fixed number of directions, at a fixed cost in
+density. The shared-center result additionally specifies which original
+four-point lines supply the joins.
+
+\subsection{Shared centers with prescribed joining lines}
+
+\begin{theorem}
+Fix $t\ge1$ and $\delta>0$. Let $\mathcal F$ be a family of at least
+$\delta n^2$ four-point lines of $S$, and prescribe two distinct marked
+points on each line. For sufficiently large $n$ there are disjoint
+$t$-point sets $P,Q\subset S$ and at least $\eta(\delta,t)n^2$ lines
+of $\mathcal F$ with the following properties, where $\eta(\delta,t)>0$.
+Every line joining $P$ to $Q$ belongs to $\mathcal F$. For each retained
+line with marked points $x,y$, every join of $x$ or $y$ to $P\cup Q$
+belongs to $\mathcal F$, and the $2t+2$ points in $P\cup Q\cup\{x,y\}$
+are distinct with no three collinear.
+\end{theorem}
+
+\begin{proof}
+Order the four points on each line, putting the marked pair first. Use
+four copies of $S$ as the parts of a graph. Each ordered record gives a
+clique by placing its $i$th point in part $i$ and drawing its six edges.
+The recorded cliques are edge-disjoint, since the underlying pair of
+points determines the line. Destroying all copies of $K_4$ requires
+at least $\delta n^2$ edge deletions. The graph removal lemma \cite{Fox}
+therefore gives at least $\gamma n^4$ copies for some $\gamma(\delta)>0$.
+Every copy uses one vertex from each part.
+
+For each edge $xy$ between parts one and two, let $H_{xy}$ be the bipartite
+graph on parts three and four whose edges $pq$ complete $xy$ to a clique.
+The sum of $|E(H_{xy})|$ is at least $\gamma n^4$. Since there are at
+most $n^2$ choices of $xy$ and $|E(H_{xy})|\le n^2$, at least
+$(\gamma/2)n^2$ choices have edge density at least $\gamma/2$.
+In a bipartite graph with parts of size $n$ and density $d$, the number
+of ordered pairs of $t$-tuples with every cross edge present, allowing
+repetitions, is at least $d^{t^2}n^{2t}$. Indeed, the mean common
+neighborhood size of a uniformly sampled left tuple is
+$\sum_v(\deg(v)/n)^t\ge nd^t$. Averaging its $t$th power, by convexity,
+counts the right tuples.
+
+This gives at least $(\gamma/2)^{1+t^2}n^{2t+2}$ ordered choices,
+including $x,y$. In an ordered tuple of $k=2t+2$ points, a specified
+equality leaves at most $n^{k-1}$ choices. For a specified collinear
+triple whose first two points are distinct, choosing all but its third
+point leaves at most four choices. Hence at most $O_t(n^{k-1})$
+tuples repeat a point or contain a collinear triple. Discard them.
+There are at most $n^{2t}$ choices of the two center tuples, so one
+choice serves at least $\frac12(\gamma/2)^{1+t^2}n^2$ marked pairs for
+large $n$. Each pair is the prescribed pair on a distinct line, and
+each asserted join is an edge supplied by a line of $\mathcal F$.
+\end{proof}
+
+\section{Products of two growing configurations}
+
+Two sets of four collinear points have the same \emph{affine shape} if an
+affine bijection between the supporting lines takes one set to the other.
+Write $L_\lambda(S)$ for the number of four-point lines of shape $\lambda$.
+After normalizing the endpoints to $0,1$, a representative of $\lambda$
+has the form $\{0,u,v,1\}$ with $0<u<v<1$. Reversing the endpoints gives
+the only other normalization. The number $h_\lambda$ of affine
+automorphisms of that set is two when $u+v=1$ and one otherwise.
+
+\begin{theorem}
+Let $S,T\subset\R^2$ be finite nonempty sets, each with at most four points
+on every line. Write $n=|S|$, $m=|T|$, and let $U$ be a linear projection
+of $S\times T$ into the plane which is injective on the product and
+reflects collinearity of its triples. Such projections exist. Then
+\[
+ L_\lambda(U)=mL_\lambda(S)+nL_\lambda(T)
+               +h_\lambda L_\lambda(S)L_\lambda(T).
+\]
+Moreover $L_4(U)=o((nm)^2)$ uniformly as $\min(n,m)\to\infty$. The
+same conclusion, relative to the square of the subset size, holds for
+any subset of $U$ of density at least a fixed $c>0$.
+\end{theorem}
+
+\begin{proof}
+Existence of the projection follows from the finite polynomial exclusions
+in the first theorem. A line in the product has some nonconstant coordinate
+projection, injective along the line, so contains at most four product
+points. On each occupied source line the projection to the plane is an
+affine injection, and triple reflection preserves its full incidence set.
+
+If one factor is constant on a four-point line, the other factor
+supplies its shape, giving the first two terms. Otherwise the line is
+the graph of an affine bijection between the two projected lines. This
+bijection must match their four occupied points. Conversely every such
+matching gives one product line. For any pair of occupied lines of the
+same shape there are exactly $h_\lambda$ matchings, by composing one
+matching with the automorphisms of its source. This proves the formula.
+
+To estimate the mixed term we show uniformly in $\lambda$ that
+$L_\lambda(S)=o(n^2)$. Fix a representative $\{0,u,v,1\}$. On each
+line counted by $L_\lambda(S)$ choose an oriented pair of endpoints
+$a,b$ such that $(1-u)a+ub\in S$. Distinct lines give distinct pairs.
+Put $A=(1-u)S$ and $B=uS$, and denote by $r(z)$ the number of
+representations $z=x+y$ with $x\in A,y\in B$. Write $r_{D-D}(t)$ for
+the number of ordered pairs of elements of $D$ with difference $t$, and
+$E_+(D)=\sum_t r_{D-D}(t)^2$. Cauchy--Schwarz twice gives
+\[
+ L_\lambda(S)^2\le n\sum_z r(z)^2
+ =n\sum_t r_{A-A}(t)r_{B-B}(t)
+ \le n\sqrt{E_+(A)E_+(B)}=nE_+(S).
+\]
+The final equality holds because nonzero dilations preserve additive
+energy. By Mansfield and Passant's Theorem 5.4 \cite{MP}, for each fixed
+$\alpha>0$, a set with $E_+(S)\ge\alpha n^3$ has a line with
+at least $c_\alpha n^{\sigma_\alpha}$ points, where both constants are
+positive. This exceeds four for sufficiently large $n$. Thus
+$E_+(S)/n^3\to0$ uniformly, giving the claimed shape bound.
+
+Every four-point line consumes six unordered pairs, hence
+$L_4(T)\le m(m-1)/12$, and likewise for $S$. Using $h_\lambda\le2$
+and summing the exact formula yields
+\[
+ \frac{L_4(U)}{(nm)^2}
+ \le \frac{1}{12m}+\frac{1}{12n}
+       +\frac16\sqrt{\frac{E_+(S)}{n^3}} .
+\]
+Each term tends to zero as asserted. Finally $U$ has no five collinear,
+so any four-point line in a subset is already a four-point line of $U$.
+For a subset of density $c$ the normalized bound increases by at most
+$c^{-2}$.
+\end{proof}
+
+The fixed factor $\{0,1,2\}^2$ in the first theorem explains the growth
+condition. A bounded factor retains copies of all four-point lines in
+the other factor at a fixed fraction of their original density. The
+energy estimate also applies directly to arbitrary planar sets. If
+$L_4(S)\ge\delta n^2$, any choice of at most $k$ affine shapes, for
+fixed $k$, accounts for $o(n^2)$ of those lines. A proof for arbitrary
+configurations must therefore account for families with a growing number
+of shapes.
+
+\section{Division ratios chosen separately at each point}
+
+\begin{theorem}
+Fix $\alpha>0$. Uniformly over $n$-point sets $S\subset\R^2$ with at
+most four points on every line, the number of distinct maps
+$h(z)=rz+b$, $r\in\R\setminus\{0\}$, $b\in\R^2$, with
+$|h(S)\cap S|\ge\alpha n$ is $o(n)$ as $n\to\infty$.
+\end{theorem}
+
+\begin{proof}
+It suffices to consider $0<\alpha\le1$. Suppose there are at least
+$\beta n$ distinct such maps for arbitrarily large $n$, with fixed
+$0<\beta\le1$. Choose $\lceil\beta n\rceil$ of them, written
+$h_i(z)=r_i z+b_i$. Choose a linear functional $\pi:\R^2\to\R$
+injective on $S$ and separating the $b_i$ for each fixed slope. Also
+require $\pi$ to be nonzero on each nonzero vector of the form
+\[
+ (r_j-r_i)(b_k-b_i)-(r_k-r_i)(b_j-b_i).
+\]
+All these conditions exclude only finitely many proper linear
+subspaces in the space of functionals.
+
+Set $X=\pi(S)$. The graphs $y=r_i x+\pi(b_i)$ in scalar coordinates
+$(x,y)$ are distinct and each contains at least $\alpha n$ points of
+the grid $X\times X$. By Elekes's rich-line theorem \cite[Prop.~10]{Elekes},
+at least $\gamma n$ of these lines are parallel or pass through a single
+point, with $\gamma>0$ depending only on $\alpha,\beta$. In the stated
+proposition take the richness threshold $\lfloor\alpha n\rfloor$.
+
+For a parallel subfamily the common slope is some $r\ne0$. Let
+$w(b)=|\{x\in S:rx+b\in S\}|$. Grouping pairs by differences as above,
+\[
+ \sum_b w(b)^2
+ =\sum_t r_{S-S}(t)r_{rS-rS}(t)
+ \le E_+(S).
+\]
+There are at least $\gamma n$ distinct intercept vectors with
+$w(b)\ge\alpha n$, contradicting $E_+(S)=o(n^3)$.
+
+A concurrent subfamily has pairwise distinct slopes. Pick two of its
+indices $i,j$ and put $u=(b_i-b_j)/(r_j-r_i)$ and $v=b_i+r_i u$.
+Scalar concurrency implies that $\pi$ kills the displayed vector for
+these $i,j$ and every other index $k$ in the subfamily. By the choice
+of $\pi$ the vector itself vanishes. Thus $b_k=v-r_k u$ for every
+member. For each $x\in S$ different from $u$, the points
+$h_k(x)=v+r_k(x-u)$ are distinct on one line, so at most four belong
+to $S$. At $x=u$ there are at most as many incidences as maps.
+If the subfamily has size $M$, summing over $x$ gives
+$M\alpha n\le4n+M$, incompatible with $M\ge\gamma n$ for large $n$.
+\end{proof}
+
+\begin{corollary}
+Fix $k$. Give each $a\in S$ a set $R_a\subset\R\setminus\{0,1\}$ of at
+most $k$ ratios. The number of distinct lines carrying three distinct
+points $a,b,c\in S$ with $c=a+r(b-a)$ for some $r\in R_a$ is $o(n^2)$,
+uniformly in $S$ and all the choices. In particular this holds for
+four-point lines with such a marked triple.
+\end{corollary}
+
+\begin{proof}
+The maps $h_{a,r}(z)=a+r(z-a)$ are distinct, since $a$ is the unique
+fixed point and $r$ is their slope. There are at most $kn$ of them.
+For fixed $\alpha>0$, the theorem bounds the contribution of maps with
+at least $\alpha n$ hits by $o(n)\cdot n$. All other maps together give
+at most $k\alpha n^2$ hits. Each counted line has a witness consisting
+of one map and one input $b\ne a$, and that witness determines the line
+through $a,b$. Divide by $n^2$ and let $\alpha$ tend to zero.
+\end{proof}
+
+The choice of affine chart matters. Choose a projective line at infinity
+avoiding $S$ and every intersection of two distinct projective lines
+determined by $S$. This is possible since only finitely many points must
+be avoided. In that chart, no two distinct determined lines are parallel.
+If $(a,b,c)$ and $(a,d,e)$ have the same ratio $r$ on distinct lines
+through $a$, the homothety with center $a$ and ratio $r$ sends the
+line $bd$ to the parallel line $ce$. These lines are distinct, since a
+line containing $b,c,d$ would be the first spoke and would contain $d$
+on the second. Thus in this chart $k$ ratios per point can account for
+at most $kn$ lines, for every input configuration.
+
+One sufficient missing implication for Erd\H{o}s 101 is to find a
+\emph{particular} chart in which a positive fraction of a hypothetical
+dense family has boundedly many division ratios per marked center.
+Precisely, given $\delta n^2$ four-point lines, choose a line at infinity,
+retain $\eta n^2$ four-point lines whose four points stay in the chart, and mark
+triples $(a,b,c)$ on them so that the scalars $r$ in $c=a+r(b-a)$ take
+at most $k$ values at each $a$. Here $\eta>0$ and $k$ may depend on
+$\delta$. Deleting the at most four input points at infinity costs at
+most $4(n-1)/3$ four-point lines. The preceding corollary would contradict
+this conclusion for large $n$.
+
+This last condition has a geometric test. For triples $(a,b_i,c_i)$ on
+distinct spokes at the same center, their ratios in a given chart are
+all equal precisely when, for each $i\ne j$, the projective intersection
+of $b_i b_j$ and $c_i c_j$ lies on the chosen line at infinity.
+Indeed $b_i-a,b_j-a$ are linearly independent, so the two joins
+are parallel exactly when their two scaling factors are equal.
+For $m$ such spokes, fix $i$ and vary $j$. Each line through $b_i$
+contains at most three other $b_j$, so at least $(m-1)/3$ distinct
+intersection points must lie on that one line at infinity. At most four
+of them can belong to the original point set. The shared-center theorem
+supplies spokes, but the alignment of these external intersections
+remains to be proved.
+
+There is an exact linear test for this alignment, including the first
+case where it imposes a condition. Fix a nonzero homogeneous vector
+$A$ representing $a$. For each marked spoke there is a unique vector
+$D_i$ representing $b_i$ such that $D_i+A$ represents $c_i$.
+Indeed, with affine lifts $A=(a,1)$, $B_i=(b_i,1)$ and
+$c_i=(1-r_i)a+r_i b_i$, one has $D_i=r_i B_i/(1-r_i)$.
+Uniqueness follows by comparing coefficients of the independent lifts
+of $a,b_i$, and rescaling $A$ rescales all $D_i$ together. The external
+intersection for $i,j$ is represented by
+\[
+ D_i-D_j=(D_i+A)-(D_j+A).
+\]
+Thus all intersections lie on a projective line $\ell=0$ exactly when
+all $D_i$ lie on one affine plane $\ell(D)=d$ in $\R^3$, for some
+nonzero linear functional $\ell$. Three spokes always satisfy this
+coplanarity, which is Desargues's theorem in these coordinates. For
+four spokes the first additional equation is
+\[
+ \det(D_2-D_1,D_3-D_1,D_4-D_1)=0.
+\]
+For this plane to give the desired chart, the projective line $\ell=0$
+must also avoid the marked points in question. The extraction problem
+asks for one functional $\ell$ across many centers, with boundedly many
+values of $d$ at each center.
+
+\begin{theorem}
+For every $m\ge4$ there are $3m+1$ real points with no five collinear and
+a point $a$ on $m$ four-point lines. In every affine chart containing
+$a$, a single division ratio at $a$ occurs on at most three distinct
+spokes, even when any ordered pair of other points finite in the
+chart may be chosen on each spoke.
+\end{theorem}
+
+\begin{proof}
+Take $a=(0,0)$, choose $m$ directions $(1,u_i)$, and put three points
+$s_{ij}(1,u_i)$ on each spoke. Choose the real parameters outside the
+zero sets of the following finite list of nonzero polynomials.
+Require distinct slopes, nonzero radii distinct within each spoke,
+and exclude any unintended collinear triples. For a triple on three
+different spokes, its determinant is a nonzero polynomial since one
+of the points can move on a line different from the join of the other
+two. A triple involving two points of one spoke can only be completed
+on that spoke. These conditions give exactly four points on every spoke
+and at most two on every other determined line.
+
+For each selection of four distinct spokes and of ordered points $b_i,c_i$
+from their three noncentral points, also exclude the vanishing of the
+displayed determinant after clearing its nonzero denominators. For each
+selection it is a nonzero polynomial. To see this, specialize the
+parameters of its selected pairs so that $b_1,b_2,b_3$ are
+noncollinear, $c_i=2b_i$ for $i=1,2,3$, and $c_4=3b_4$.
+The first three lifts $D_i=-2B_i$ span the affine plane of height $-2$,
+whereas the fourth lift $D_4=-3B_4/2$ has height $-3/2$.
+This specialization tests one polynomial at a time. The finite product
+of the exclusions is nonzero, so all can be avoided simultaneously.
+Four spokes with a common ratio in any chart would satisfy one of the
+excluded coplanarity equations. Finally, $m=(|S|-1)/3$ is the maximal
+number of four-point lines incident to one point by disjointness of
+their noncentral triples.
+\end{proof}
+
+For a concrete $13$-point instance take $u_i=0,1,2,3$ and the respective
+radius triples $(8,10,11),(3,8,9),(3,5,9),(1,2,11)$. With $s$ the
+radius of $b_i$ and $t$ that of $c_i$, the lifted affine point $D_i$
+has homogeneous row $(ts,tsu_i,t,s-t)$. Exact integer enumeration of
+the $6^4=1296$ ordered choices gives a nonzero four-row determinant in
+every case. Enumerating triples of the $13$ points gives collinear
+triples only on the four specified spokes.
+
+These examples have only $m$ four-point lines in total. They rule out
+deriving the missing alignment solely from the number of four-point
+lines at one center. A dense family would have to use incidences at
+many centers simultaneously.
+
+\begin{thebibliography}{3}
+\bibitem{Elekes} G. Elekes, \emph{A combinatorial problem on polynomials},
+Discrete \& Computational Geometry 19 (1998), 383--389, Proposition 10.
+\texttt{doi:10.1007/PL00009355}.
+\bibitem{Fox} J. Fox, \emph{A new proof of the graph removal lemma},
+Annals of Mathematics 174 (2011), 561--579.
+\texttt{doi:10.4007/annals.2011.174.1.17}.
+\bibitem{MP} S. Mansfield and J. Passant, \emph{A structural theorem for
+sets with few triangles}, Combinatorica, Theorem 5.4.
+\texttt{doi:10.1007/s00493-023-00066-z}.
+\end{thebibliography}
+
+\end{document}
