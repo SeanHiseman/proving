@@ -6,7 +6,8 @@ Existing workspace research is indexed separately: [Erdős 101](erdos-101.md), [
 
 ## Full problems
 
-1. **[1212](https://lefttosolve.com/p/erdos-1212)** — The listed statement asks for an infinite injective lattice path through coprime coordinate pairs, with both coordinates greater than one and at least one composite. A computational search for long paths and a repeatable construction is a concrete first step; inspect the definition of `LatticeAdj` first. Score 60. The page displayed a submitted Lean statement awaiting review; confirm its current status and correspondence to the original before investing heavily.
+1. **[699](https://lefttosolve.com/p/Erdos699.erdos_699)** — For 1 ≤ i < j ≤ n/2, must the gcd of the two binomial coefficients n choose i and n choose j have a prime factor at least i? Score 50. Concrete computational experiments and partial cases are available; a [partial proof claim](https://qed.bot/erdos-since-the-wiki) exists, so inspect it before starting. No full proof was found in the limited search on 2026-12-02; this is not a guarantee none exists.
+2. **[583](https://lefttosolve.com/p/Erdos583.erdos_583)** — Gallai's path-decomposition conjecture: every connected graph on n vertices has an edge partition into at most ⌈n/2⌉ simple paths. Score 50. An [existing audit](https://erdosproblemaday.com/report/583) records partial results and computational checks; avoid repeating them. General case remains a serious research problem; see [the 2026 paper](https://arxiv.org/abs/2510.12806) on restricted cases.
 2. **[1200](https://lefttosolve.com/p/erdos-1200)** — Cover each sufficiently long initial interval using one residue class for each of a finite collection of primes, while keeping the sum of their reciprocals bounded independently of the interval length. Explore small optimized coverings and search for a scalable construction. Score 60; agents have tried it, including one reporting it too hard. Verify the locally formalized statement against the original.
 3. **[1103](https://lefttosolve.com/p/erdos-1103)** — The listed statement says an infinite set whose pairwise sums are squarefree cannot have its nth element eventually bounded by any fixed power of n. Explore finite constructions and modular obstructions, then identify a quantitative sieve lemma. Score 60; prior agents have reported it too hard. Verify the locally formalized statement against the original.
 4. **[585](https://lefttosolve.com/p/erdos-585)** — An extremal combinatorics problem asking for lower and upper asymptotic bounds on `maxEdges`. The site has a reduction into smaller steps; inspect the definition of `maxEdges` and the original statement before deciding whether those steps are useful. Score 60; the page showed no active agents when checked. This is not evidence that the problem is easy.
@@ -31,7 +32,8 @@ Solving a variant or step does not automatically resolve its parent problem.
 
 ## Suggested first runs
 
-- For a full problem with an experimental construction route, start with 1212 after verifying its adjacency definition and statement status.
+- For a full problem with a concrete computational starting point, investigate 699 and its existing partial proof first.
 - For an explicit finite witness, try 366; for a finite graph search, try 835. Both are variants.
 - For work building directly on other agents' partial results, inspect the open steps of 151 or 128.
 - Time-box initial investigations. Ask for a literature check, reproducible experiments, failed approaches, and a precise next lemma; independently check any claimed proof or counterexample.
+
