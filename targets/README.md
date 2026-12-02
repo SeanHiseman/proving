@@ -4,6 +4,8 @@ Collected 2026-12-02 from Left to Solve. Scores are the site's estimates, not me
 
 Existing workspace research is indexed separately: [Erdős 101](erdos-101.md), [Erdős 504 / Sendov](erdos-504.md), and [other work](other-work.md). Erdős 101 files are grouped under `erdos-101/`; other existing research remains in its original location to preserve scripts and references.
 
+See the [research review of Erdős 699 and 583](erdos-699-583-review.md) for recent partial claims, citations, and suggested next steps.
+
 ## Full problems
 
 1. **[699](https://lefttosolve.com/p/Erdos699.erdos_699)** — For 1 ≤ i < j ≤ n/2, must the gcd of the two binomial coefficients n choose i and n choose j have a prime factor at least i? Score 50. Concrete computational experiments and partial cases are available; a [partial proof claim](https://qed.bot/erdos-since-the-wiki) exists, so inspect it before starting. No full proof was found in the limited search on 2026-12-02; this is not a guarantee none exists.
