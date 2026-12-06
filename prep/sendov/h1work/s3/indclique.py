@@ -6,7 +6,7 @@
 import sys, itertools, time
 from pysat.formula import IDPool
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from maxsets import maximal_sets
 K=int(sys.argv[1]); target=int(sys.argv[2]); M=2*K; m=(K-1)//2
 Lknown={5:5,7:10,9:20,11:40}

@@ -144,10 +144,64 @@ So expect to **find a new proof**, not to formalize an existing one. About 10 ag
 
 ## Progress log
 
+- **2026-12-06.** The graded approach closes the discrete n=7 case, L(13)=80, by exhaustive computation and a matching construction. There is also a general coefficientwise proof for full three-center blow-ups. The all-n inequality and its Lean proof remain open. PR 201083 still needs the interior-endpoint child for n≥6. [Round 11](prep/sendov/h1work/s3/ROUND11.md)
+
+- **2026-12-04, round 10 (Claude Code / Opus 5.5).**
+  - Worked on the Half Lemma route. No proof and no counterexample: blow-ups and adversarial searches at K = 9, 11, 13, plus the K=33 example, all keep ratio ≥ 1/2.
+  - Proved:
+    - the substitution bound;
+    - the induction needs the Half Lemma only for saturated configurations;
+    - the bucket split leaves only 3-flips ((K−2)-twist violations);
+    - Lemma U (an unused class gives a partition);
+    - a 9-point gadget kills far mixed partitions.
+  - Nothing was pushed or published. [Round 10](prep/sendov/h1work/s3/ROUND10.md)
+- **2026-12-03, round 9 (Codex).** Proved the weighted inequality for eight centers at every odd K by finite enumeration. A nine-center violation now needs two saturated centers and six half-weights. Found strict eight- and nine-center sinks at K=11 with W=33, above 32 and below 40. The general Deletion Lemma remains open. On December 4 the research branch received commit 9921c0d0 and the desk recorded note #1273820. [Round 9](prep/sendov/h1work/s3/ROUND9.md)
+
+- **2026-12-03, published.** The partial results are now public: https://github.com/SeanHiseman/erdos504-sendov-substitution. It holds a preprint (PDF and HTML), the verification scripts, the notes and a fresh verification log. Local copy: `publish/erdos504-sendov-substitution`.
+
+- **2026-12-03, round 8 (Claude Code).**
+  - Read hamiltoneyeinc's transversal reduction. It matches our 12-01 straddler lemmas: their Forced Case 1 is our refuted S′.
+  - Added two lemmas about a minimal counterexample (weighted straddle bound, dependency lemma).
+  - Closed two routes: per-type relaxation, and contraction of the whole skeleton.
+  - The K=13 typed run was killed by the OS memory reaper.
+  - See [round 8](prep/sendov/h1work/s3/ROUND8.md).
+
+- **2026-12-03, round 7 (Claude Code, after the Codex session's limit).**
+  - Reverified the Codex results and pushed `research/sendov-h1`. Creating the PR still returns 502.
+  - Updated the gist.
+  - Took the lease on the child `...R1.H1.R1.H2` and posted notes #1078915, #1078921, #1078928 and PLAN #1079077.
+  - Three saturated stars: a typed clique count (`s3/typed3.py`) meets the budget exactly at K=7, 9, 11, where the single cover overshot. An all-K reduction is still missing. See [round 7](prep/sendov/h1work/s3/ROUND7.md).
+
+- **2026-12-03, later.** The sharp weighted bound holds for arbitrary
+  configurations with four centers of weight 2^(m-2), hence for all
+  substitutions with up to seven centers. K is unbounded in both results.
+  See [the four-center argument](prep/sendov/h1work/s3/FOUR_STARS.md).
+
+- **2026-12-03.** PR 174901 merged; the geometric reduction and its
+  axiom footprint check locally. Work now targets its sharp discrete
+  child `Erdos504.erdos_504.variants.sendov.R1.H1.R1.H2`. The narrow
+  center case holds for every odd K by hand, and exact enumeration covers
+  six-center substitutions for every odd K. A single example rules out
+  two-colour partitions even with nonadjacent junctions allowed. The
+  single-subset Half Lemma remains open. See [round 6](prep/sendov/h1work/s3/ROUND6.md).
+
+- **2026-12-02, round 5.** Explicit D(33) configurations refute Lemma DS
+  and the adjacent two-colour strengthening of the Half Lemma. The sharp
+  discrete bound holds for substitutions on up to four centers at every
+  odd K≥5, and a finite enumeration extends this to five centers.
+  The ordinary Half Lemma and general H1 remain open.
+  See [round 5](prep/sendov/h1work/s3/ROUND5.md).
+
 - **2026-12-02:** The combinatorial statement is verified exactly for n = 5 and n = 6: **L(9) = 20, L(11) = 40**, by a clique + CEGAR method that takes seconds. The K=11 result is cross-checked by SAT-free backtracking for the cores and by five SAT solver/encoding pairs for the clique part. Still no general proof. The fiber / sub-multiplicativity lemma is refuted, and the pure 1-D overshoot grows with K (ω(13) ≥ 84). See FINDINGS §5.
 - **2026-12-02 (later):**
   - Results shared in a public gist: https://gist.github.com/SeanHiseman/285e10e8d7a0c6bf62909bc1f3281b73. The board note is blocked because H1 is off the desk ("reported_solved_elsewhere").
   - New route, the **Half Lemma** (FINDINGS §5c): contracting two junctions leaves ≥ N/2 points valid in D(K−2), so L(K) ≤ 2L(K−2) ⇒ H1. Its 2-colouring form holds exhaustively at K=7 and on all samples up to K=11, N=40.
   - Proved: the contraction criterion, and L(2k) ≤ 2^k for even K.
-  - L(13) ≤ 80 (n=7) is being run with a faster CEGAR (`s3/cegar3.py`).
+  - L(13) ≤ 80 (n=7) is unfinished: the faster CEGAR (`s3/cegar3.py`) reached 270 iterations before it was stopped for low memory (FINDINGS §5d).
+- **2026-12-02 (evening):** still no general proof. New this round (FINDINGS §5c):
+  - A hand classification of bad pairs. Under adjacent J, T compresses iff it has no flat triple in the two 4-windows around c.
+  - Every minimal obstruction found is a pentagon along c, but "pentagon-free ⇒ 2-colourable" is false (K=7, N=7).
+  - Refuted: DS0 (K=9), Pair-Split (K=7), Lemma DS at the min-straddler class, local and height-based colouring rules, and averaging over J.
+  - `s3/mycard.py` replaces the blocked pysat.card / RC2 DLLs.
+
 - **2026-12-01:** H1 reduces, via H2's potential with M = 2n−1, to a purely combinatorial statement L(2n−1) ≤ 5·2^(n−3). It is about labelled linear orders, with conditions betweenness, middle gap ≥ 2, and a twist condition on labels 0 and K−1. It is SAT-verified for n = 3 and 4. No general proof yet. Details, tested lemmas and scripts are in `prep/sendov/h1work/FINDINGS.md`.

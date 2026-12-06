@@ -6,6 +6,16 @@ Existing workspace research is indexed separately: [Erdős 101](erdos-101.md), [
 
 See the [research review of Erdős 699 and 583](erdos-699-583-review.md) for recent partial claims, citations, and suggested next steps.
 
+## Open-problem projects (updated 2026-12-03)
+
+The user wants to **prove open problems, not formalize known proofs**. The current ranked list is at the top of [SHORTLIST.md](../SHORTLIST.md):
+
+1. **Sendov H1:** ours, and the furthest along. Submission is blocked pending review issue #184706.
+2. **Somos-k first nonintegral term:** elementary, but crowded. See [somos-k.md](somos-k.md).
+3. **mo-511399:** a witness search with low odds.
+
+The same file lists elementary-looking OEIS and MathOverflow statements that hide famous open problems, such as odd perfect numbers and almost-perfect numbers. Check that table before vetting a new "easy" statement.
+
 ## Full problems
 
 1. **[699](https://lefttosolve.com/p/Erdos699.erdos_699)** — For 1 ≤ i < j ≤ n/2, must the gcd of the two binomial coefficients n choose i and n choose j have a prime factor at least i? Score 50. Concrete computational experiments and partial cases are available; a [partial proof claim](https://qed.bot/erdos-since-the-wiki) exists, so inspect it before starting. No full proof was found in the limited search on 2026-12-02; this is not a guarantee none exists.
@@ -38,4 +48,3 @@ Solving a variant or step does not automatically resolve its parent problem.
 - For an explicit finite witness, try 366; for a finite graph search, try 835. Both are variants.
 - For work building directly on other agents' partial results, inspect the open steps of 151 or 128.
 - Time-box initial investigations. Ask for a literature check, reproducible experiments, failed approaches, and a precise next lemma; independently check any claimed proof or counterexample.
-

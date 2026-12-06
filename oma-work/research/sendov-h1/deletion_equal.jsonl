@@ -1,0 +1,7 @@
+{"K": 9, "n": 10, "target_weight": 1, "status": "SAT", "conflict_budget": 12000, "seconds_limit": 20, "conflicts": 2215, "W": 10, "weights": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "deleted": [9, 9, 9, 9, 9, 9, 9, 9, 9, 9], "edges": [0, 1, 7, 4, 6, 1, 6, 4, 4, 2, 8, 8, 7, 3, 7, 5, 5, 8, 8, 8, 4, 8, 5, 7, 4, 5, 1, 4, 2, 4, 6, 1, 6, 1, 2, 1, 3, 1, 2, 8, 6, 7, 0, 1, 8]}
+{"K": 11, "n": 10, "target_weight": 1, "status": "UNSAT", "conflict_budget": 12000, "seconds_limit": 20, "conflicts": 70769}
+{"K": 9, "n": 9, "target_weight": 2, "status": "UNSAT", "conflict_budget": 12000, "seconds_limit": 20, "conflicts": 32308}
+{"K": 9, "n": 10, "target_weight": 2, "status": "UNSAT", "conflict_budget": 12000, "seconds_limit": 20, "conflicts": 37519}
+{"K": 11, "n": 9, "target_weight": 4, "status": "UNSAT", "conflict_budget": 12000, "seconds_limit": 20, "conflicts": 90443}
+{"K": 11, "n": 10, "target_weight": 4, "status": "UNSAT", "conflict_budget": 12000, "seconds_limit": 20, "conflicts": 99144}
+{"K": 9, "n": 17, "target_weight": 1, "status": "UNKNOWN", "conflict_budget": 12000, "seconds_limit": 20, "conflicts": 158437}

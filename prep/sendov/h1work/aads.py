@@ -1,7 +1,10 @@
 # In the AA-word 1-D model: search a pairwise-separated family of size >= T where every class has >= 2 DS words.
 import sys, itertools, time
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+try:
+    from pysat.card import CardEnc, EncType
+except ImportError:   # pycard DLL blocked by Application Control: use the pure-Python stand-in in s3/mycard.py
+    import sys as _s, os as _o; _s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'s3')); from mycard import CardEnc, EncType
 from pysat.formula import IDPool
 K=int(sys.argv[1]); T=int(sys.argv[2]); m=(K-1)//2; K2=2*K
 words=[]

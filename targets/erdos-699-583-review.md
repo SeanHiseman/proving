@@ -37,4 +37,3 @@ Research checked 2026-12-02. This is a literature and source review, not indepen
 ## Assessment
 
 699 offers a sharper, finite list of remaining index cases if the recent claims are correct, and its arithmetic admits precise certificates. I would start with an audit of the i = 3 case and the Chhoda preprint, not a fresh broad search. 583 has clearer graph-theory experiments but a larger and heavily studied theoretical frontier. Neither is a guaranteed easy full-problem target.
-

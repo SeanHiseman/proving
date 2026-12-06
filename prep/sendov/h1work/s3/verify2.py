@@ -2,7 +2,7 @@
 import sys, itertools, time
 from pysat.formula import IDPool
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from maxsets import maximal_sets
 K=int(sys.argv[1]); target=int(sys.argv[2]); corefile=sys.argv[3]; M=2*K
 V=maximal_sets(K); n=len(V)

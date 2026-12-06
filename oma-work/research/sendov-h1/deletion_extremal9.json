@@ -1,0 +1,22 @@
+{
+ "word_cliques": 2226,
+ "rotation_orbits": 125,
+ "realizable_orbits": 14,
+ "realizations_sampled": 70,
+ "subsets_of_size_at_least_eight": 63741720,
+ "prime_quotient_sizes": [
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "witnesses": []
+}

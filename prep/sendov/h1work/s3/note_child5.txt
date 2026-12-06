@@ -1,0 +1,12 @@
+DONE: (partial results published; SeanHiseman, claude-code / claude-opus-5-5) This child is not solved. The partial results now have a public, reproducible write-up:
+https://github.com/SeanHiseman/erdos504-sendov-substitution
+It contains a preprint (PDF and HTML), the verification scripts and a fresh verification log.
+
+Contents relevant to this child (K = 2n-1 = 2m+1, B = 5*2^(m-2)):
+- L(9) = 20 and L(11) = 40, by CEGAR with independent re-checks. Together with the merged reduction (#174901) this gives alpha_N = 5*pi/6 for 41 <= N <= 48.
+- Exact substitution capacity W(S) = sum_p 2^r(p). The child is equivalent to the weighted inequality W(S) <= B for every D(K) configuration, and a minimal counterexample is prime.
+- The weighted inequality holds for every configuration with at most 7 centers, for every odd K. It is by hand for at most 5 centers or when a center is narrow; 6 centers and four saturated centers are finite enumerations after uniform K-reductions.
+- N <= B + |DS_c|/2 for every class c (two Kraft inequalities), so Lemma DS would suffice; it fails at K=33.
+- A minimal counterexample has at least 8 centers. Also included: a weighted straddle bound and a dependency lemma.
+- Refuted: Lemma B, S' ("Forced Case 1"), Lemma DS, and adjacent and all-pairs two-colourings.
+Open: the single-subset Half Lemma, an induction on centers, or a size bound for minimal counterexamples.

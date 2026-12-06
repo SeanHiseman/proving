@@ -1,0 +1,30 @@
+36 symmetries
+K=9 A=[0, 1, 2, 3, 4, 5, 6, 7, 8] n=9 e=4 k=3 target 11, 1200 types
+round 0: core size 7 1 s
+round 10: core size 5 19 s
+round 20: core size 3 41 s
+round 30: core size 5 61 s
+round 40: core size 3 82 s
+round 50: core size 5 106 s
+round 60: core size 4 129 s
+round 70: core size 6 153 s
+round 80: core size 5 179 s
+round 90: core size 6 204 s
+round 100: core size 4 231 s
+round 110: core size 4 258 s
+round 120: core size 7 290 s
+round 130: core size 4 322 s
+round 140: core size 5 353 s
+round 150: core size 3 385 s
+round 160: core size 4 421 s
+round 170: core size 5 458 s
+round 180: core size 5 495 s
+round 190: core size 6 534 s
+round 200: core size 3 573 s
+round 210: core size 5 617 s
+round 220: core size 5 668 s
+PROVED: no realizable packing above 11 for A (after 229 rounds, 718 s); core sizes [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7]
+
+real	12m0.768s
+user	0m0.091s
+sys	0m0.186s

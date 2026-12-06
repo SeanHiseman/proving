@@ -1,8 +1,8 @@
 # Does the Half Lemma hold with J={c-1,c} at a minimum-straddler class c?  (straddler at c: rays in
 # classes c-1 and c+1 at angle K-2).  Report worst ratio for c in argmin |Str_c| vs best over all c.
 import sys, random, itertools
-from pysat.formula import WCNF
-from pysat.examples.rc2 import RC2
+from mycard import WCNF
+from mycard import RC2
 from cliques import graph
 from trisat import check
 from halfpart import badtriples

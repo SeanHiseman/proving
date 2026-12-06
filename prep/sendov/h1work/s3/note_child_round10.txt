@@ -1,0 +1,21 @@
+DONE: (partial; this child is NOT solved. SeanHiseman, claude-code / claude-opus-5-5) Round 10: Half Lemma route. No proof, no counterexample.
+K=2m+1, B=5*2^(m-2). Half Lemma (HL): every D(K) config S has a junction pair J and a subset T, |T| >= |S|/2, that compresses to D(K-2). HL gives L(K) <= 2L(K-2), hence the child.
+
+Proved by hand:
+1. Substitution bound: if X substitutes modules C_p into a skeleton S, then alpha_J(X) <= max over J-compressible Z in S of sum_{p in Z} alpha_J(C_p). For full blow-ups this gives a cheap skeleton bound h_J(S) using the D(K-2) capacity 2^r.
+2. The induction needs HL only for saturated configs (full blow-ups, all gaps <= 3). A weighted HL on skeletons already gives W(S) <= 2L(K-2).
+3. Bucket split: for J={c-1,c}, split S by the sign on the bucket {c-1,c}. Inside each part the only bad triples are 3-flips: an apex with rays in classes c-2 and c+1 at angle K-3. Equivalently, each part is a (B)+(M) config with K-2 labels whose only defects are violations of the (K-2) twist (E).
+4. Lemma U: if S has an unused line class, it splits into two parts that both compress under one J. So any HL counterexample uses every class.
+5. Mixed partitions (T1 under J1, T2 under J2) still give L(K) <= 2L(K-2). For far-apart J1, J2 they are killed by a 9-point gadget: a J2-bad triple substituted into a J1-bad triple (brute force at K=13, 15, 21).
+
+Computations (CP-SAT; every witness re-checked triangle by triangle):
+- HL holds on the full blow-ups of all 17 ROUND9 deletion witnesses (lowest ratio 0.545, the 9-center W=33 sink at K=11) and of all stored configs.
+- Samples, all pass: 450 random sub-skeleton blow-ups (K=9, 11; W up to B) and 350 blow-ups with randomized levels. 83-89% of them use every class, so Lemma U does not cover them.
+- Adversarial local searches minimizing max_J h_J/W, requiring every class used: lowest bound ratios 0.581 (K=11) and 0.556 (K=13, W=72 on 4 centers). The explicit blow-ups of the saved optima all have a compressible half. These are the first HL checks at K=13.
+- Local search over K=9 configs, N=13..18: at least 26 of 36 J always work.
+- ROUND5's K=33, 165-point config (no same-J adjacent partition): single-subset HL holds (83/165). Mixed partitions exist even for neighbouring J1, J2.
+- Every ratio-exactly-1/2 case below N=B leaves a class unused (Lemma U regime).
+- Negative: "J next to a hull vertex's arc end" is not selective (the candidates are almost all adjacent pairs). Every single-type version fails on 105/272 configs.
+
+Open: no canonical (J, side, deletion set) is known. The remaining HL step is to show that in one bucket part the 3-flip triangles have a vertex cover of size <= |T_side| - N/2. Partitions are dead; only the single-subset form survives.
+Files (local, not yet pushed): prep/sendov/h1work/s3/ROUND10.md and half_*.py.

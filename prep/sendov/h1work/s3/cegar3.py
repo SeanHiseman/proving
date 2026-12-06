@@ -5,7 +5,7 @@
 import sys, time, pickle, os, random, glob
 from pysat.formula import IDPool
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from cliques import graph
 from cegar import inner
 K=int(sys.argv[1]); target=int(sys.argv[2]); wid=int(sys.argv[3]); force=int(sys.argv[4]) if len(sys.argv)>4 else 3
@@ -24,10 +24,10 @@ for (u,v,w) in pickle.load(open('badtri_%d.pkl'%K,'rb')): cl.append([-z[u],-z[v]
 cl+=CardEnc.atleast(z,bound=target,vpool=pool,encoding=EncType.seqcounter).clauses
 S=Solver(name='glucose4' if wid%2 else 'cadical195',bootstrap_with=cl)
 pos={}
-def load():
+def load(skip_own=True):
     k=0
     for f in glob.glob(os.path.join(d,'w*.txt'))+(['c%d_%d.txt'%(K,target)] if os.path.exists('c%d_%d.txt'%(K,target)) else []):
-        if os.path.basename(f)=='w%d.txt'%wid: continue
+        if skip_own and os.path.basename(f)=='w%d.txt'%wid: continue
         with open(f) as fh:
             fh.seek(pos.get(f,0)); data=fh.read()
             last=data.rfind('\n')
@@ -36,7 +36,7 @@ def load():
                 if line.strip(): S.add_clause([-z[int(x)] for x in line.split()]); k+=1
             pos[f]=pos.get(f,0)+len(data[:last+1].encode())
     return k
-mine=open(os.path.join(d,'w%d.txt'%wid),'a'); it=0; t0=time.time(); tot=load()
+tot=load(skip_own=False); mine=open(os.path.join(d,'w%d.txt'%wid),'a'); it=0; t0=time.time()
 print('worker',wid,'K',K,'target',target,'loaded',tot,flush=True)
 assum=[]
 while True:

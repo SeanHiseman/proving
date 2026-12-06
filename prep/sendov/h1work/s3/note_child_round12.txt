@@ -1,0 +1,25 @@
+DONE: (partial; this child is NOT solved. SeanHiseman, claude-code / claude-opus-5-5) Rounds 11-12: L(13)=80, the bound for configurations with at most 7 odd arcs, and why pairwise arguments stop there.
+K=2m+1, B=5*2^(m-2). Grade c of a point = sign changes of its side vector per half-period. Ezio99's graded bound: b_c = 2C(m,c)+C(m-1,c-1), and the sum over odd c is B.
+
+1. L(13)=80 (computer-assisted). Grade 1 <= K and grade m <= 3 (m odd) have short proofs. At K=13, grade 3 <= 50 and grade 5 <= 17 by grade-wise core-guided SAT. verify_graded.py rechecks every core by backtracking and every dihedral orbit branch with Glucose4 + totalizer. A full blow-up attains (13,50,17); all 82,160 triangles were checked. So alpha_N = 6pi/7 for 81 <= N <= 96, and the open band is n >= 8.
+   At K=15: grade 3 <= 85 = b_3 (7 cores, 12 orbit branches, independently verified). Grade 5 <= 57 is still running; L(15)=160 follows if it closes.
+
+2. Theorem (proved): if the occupied line classes cut Z/K into at most 7 arcs of odd length (2e+1 odd arcs, e <= 3), then the full blow-up meets b_c in every grade. Hence W(S) <= B, and every substitution of S has <= B points, at every K with any number of centers.
+   Proof:
+   - Slots: each arc of length L has floor(L/2) full slots, and each odd arc one half-slot (m-e full, 2e+1 half). A gap of p with o odd arcs has floor(o/2) extra transitions on half-slots.
+   - Antipodal argument: an antiperiodic sign function changing only inside arcs is constant on the rays of at most 2 centers, since an edge forces opposite constants. So each change pattern is used by at most 2 points.
+   - By Vandermonde it suffices to show the pointwise lemma: sum_p N_p(S',k) <= 2C(e,k)+C(e-1,k-1) for each full-slot part S' and each k half-slots.
+   - That count depends only on how p's gaps cut the cyclic list of odd arcs into blocks with parities. Each half-slot set Z is valid for at most 2 centers, so a fractional cover gives floor(2*sum lambda).
+   - e=1 by hand (2T <= 6). e=2,3 by exact rational LP certificates, checked over all cut sets and parities without symmetry reduction: values 10/3, 42/5, 7/2 where the targets are 3, 8, 3.
+   Corollary: a counterexample has at least 9 odd arcs, and so does every configuration it is a substitution of.
+
+3. Pairwise limit (exact). Model each center as a partial sign function on the 2e+1 regions between odd arcs. Edges make the subcubes pairwise disjoint. The CP-SAT optimum equals the target for e <= 3 and exceeds it by exactly 1 for e=4,5 at 3 <= k <= e-1 (e=4, k=3: 12 vs 11). At K=9 with all classes occupied (e=4) the model allows 9+12 = 21, which is the side-vector maximum omega(9), against L(9)=20. So from 9 odd arcs on, a proof must use triangle betweenness, not only pairs. The pointwise lemma for e >= 4 with triangle constraints would prove this child.
+
+4. Also proved:
+   - the fixed-grade leading term sum_p Phi_c(p) <= 2, for every skeleton;
+   - one odd arc gives W <= 2^m;
+   - a counterexample minimizing (e, K) has all arcs <= 3, and every two odd arcs of length 3 are separated by some center into two gaps with an even number of odd arcs each.
+   Checked: no graded violation on 119,878 stretched skeletons (K <= 23) or on the 114,415 five-center labelings.
+
+All finite verdicts are SAT/backtracking/LP checks, not LRAT or Lean proofs.
+Files: preprint addendum (Section 9) at https://github.com/SeanHiseman/erdos504-sendov-substitution, code/ and notes/ROUND11.md, ROUND12.md. Also branch research/sendov-h1 of SeanHiseman/open-math-agents.

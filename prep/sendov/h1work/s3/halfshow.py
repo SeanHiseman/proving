@@ -1,6 +1,6 @@
 import sys, itertools, random
-from pysat.formula import WCNF
-from pysat.examples.rc2 import RC2
+from mycard import WCNF
+from mycard import RC2
 from cliques import graph, all_cliques
 from trisat import check
 from half import arc_junctions

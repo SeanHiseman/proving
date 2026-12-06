@@ -2,7 +2,7 @@
 # configuration (directions within the sets) with >= need double straddlers at EVERY class?
 # DS at class c: rays at {c-2, c+K, c+2} or {c-2+K, c, c+2+K}.
 import sys, itertools, time
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from cliques import graph, all_cliques
 from trisat import check
 K=int(sys.argv[1]); target=int(sys.argv[2]); need=int(sys.argv[3]); M=2*K

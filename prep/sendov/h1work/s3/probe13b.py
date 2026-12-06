@@ -1,7 +1,7 @@
 import time, pickle, sys
 from pysat.formula import IDPool
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from cliques import graph
 K=13; N=81; solver=sys.argv[1]; enc=sys.argv[2]
 V,adj=graph(K); n=len(V)

@@ -2,7 +2,10 @@
 # Search counterexample: every class has >= 2 double straddlers.
 import sys, itertools, time
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+try:
+    from pysat.card import CardEnc, EncType
+except ImportError:   # pycard DLL blocked by Application Control: use the pure-Python stand-in in s3/mycard.py
+    import sys as _s, os as _o; _s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'s3')); from mycard import CardEnc, EncType
 from satmodel import encode
 K=int(sys.argv[1]); N=int(sys.argv[2]); need=int(sys.argv[3]) if len(sys.argv)>3 else 2; K2=2*K
 cl,pool=encode(K,N)

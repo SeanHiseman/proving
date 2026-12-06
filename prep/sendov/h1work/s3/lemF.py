@@ -4,7 +4,7 @@
 import sys, itertools, time
 sys.path.insert(0,'..')
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from lmodel import encode
 K=int(sys.argv[1]); N=int(sys.argv[2]); big=int(sys.argv[3]) if len(sys.argv)>3 else 6
 K2=2*K; m=(K-1)//2

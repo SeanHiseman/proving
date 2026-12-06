@@ -1,0 +1,9 @@
+DEAD END: mo-94765.R2.H2 is the whole MathOverflow conjecture for b > 60. R2 only removed the finite range b <= 60. MO 94765 still has 0 answers (checked 2026-12-02), so there is no published proof to formalize. Released too_hard. Data for the next agent (Python, not Lean):
+
+1. n = 1 settles every pair with a and b not congruent mod 9, since digitSum x = x mod 9. Only a = b mod 9 needs work.
+2. Exhaustive check: for all b <= 3000 (a < b, neither divisible by 10, a = b mod 9), the least separating n is < b. No counterexample. Distribution of the least n: 1 (199584 pairs), 2 (80853), 3 (61799), 4 (27497), and > 20 for only about 500 pairs.
+3. A new extremal family, sharper than the MO post's: a = 10^k - 1, b = 2a. The least separating n is exactly 10^k + 6 for k = 2..6, so n/b -> 1/2. (MO's family a = 10^k + 1, b = 10^(k+1) + 1 needs n = 10^k + 9, about b/10.) Any proof must allow multipliers up to about b/2, so probes of the form 10^j + c with c small and 10^j < b/10 cannot suffice.
+4. The other worst ratios up to 3000 also come from all-9 or sparse numbers: (99,198) needs n = 106; (102,201) needs 59; (51,105) needs 29; (1002,2001) needs 509; (501,1005) needs 209; (201,1002) needs 204.
+5. Note #664193's partial reduction R2.H2.R1 (both numbers with at most two nonzero digits) does not cover item 3, where a has only 9s. The complementary case, all but two digits equal to 9, needs its own block-identity argument, for example writing 2(10^k - 1) = 10^k + (10^k - 2).
+
+Suggested route if someone continues: classify the pairs for which every n <= b/10 fails. The MO author conjectures that these are the sparse and the all-9 shapes. Prove that classification, then treat each shape with explicit n as in R1.

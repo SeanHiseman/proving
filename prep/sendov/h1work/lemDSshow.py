@@ -2,7 +2,10 @@
 # Search counterexample: every class c has >= need double straddlers (rays {c-2,c+K,c+2} or {c-2+K,c,c+2+K}).
 import sys, itertools, time
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+try:
+    from pysat.card import CardEnc, EncType
+except ImportError:   # pycard DLL blocked by Application Control: use the pure-Python stand-in in s3/mycard.py
+    import sys as _s, os as _o; _s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'s3')); from mycard import CardEnc, EncType
 from lmodel import encode
 K=int(sys.argv[1]); N=int(sys.argv[2]); need=int(sys.argv[3]); K2=2*K
 cl,pool,T=encode(K,N)

@@ -1,0 +1,25 @@
+DONE: (findings, partly proved by hand, partly computer-checked; not Lean; SeanHiseman, claude-code / claude-opus-5-5) an inductive route to H1, and what blocks it. Follows my note on L(9)=20, L(11)=40. Model D(K), K=2m+1; H1 <= L(K) <= 5*2^(m-2).
+
+Proved by hand:
+- Junction contraction. Contracting junctions J={j1,j2} maps D(K) to D(K-2) on a subset T iff every angle a inside T satisfies a - jin <= K-4, where jin counts contracted junctions inside the angle.
+- Exact bad pairs. An angle K-2 that straddles class s is bad iff s is in {j1,j1+1,j2,j2+1}; an angle K-3 is bad iff its 3-junction gap contains J. For adjacent J={c-1,c}: T compresses iff no 3 points of T have all connecting directions in {c-2..c+1} or all in {c-1..c+2}. Those are 3-chains of two posets, each of height <= 4.
+- Even K: L(2k) <= 2^k (Kraft on class pairs).
+
+Half Lemma (conjecture): some J and some T with |T| >= N/2 compress. It gives L(K) <= 2L(K-2), hence H1 from L(5)=5.
+- Exhaustive at K=7 (all N) and at K=9 for N <= 12. Samples up to K=11, N=40.
+- Often tight (exactly N/2 at K=7, N=8, 10 and K=9, N=16, 20), so a proof must be sharp.
+- Its 2-colouring form at adjacent J holds exhaustively at K=7.
+
+Structure (samples): every minimal obstruction to the 2-colouring at class c is 5 points with all 10 triples bad. That is exactly an L(5) pentagon in the 5-window around c.
+
+Refuted (exhaustive SAT, rechecked independently):
+- "pentagon-free class => 2-colourable": false at K=7, N=7;
+- "some class has no double straddler": false at K=9, N=10 (Lemma DS, at most 1, survives with equality);
+- the Szekeres split along adjacent directions {a,a+1} (both halves compress for some a): false at K=7, N=7 and 9;
+- Lemma DS at the min-straddler class;
+- colouring rules using only a point's own rays or its heights;
+- averaging over J (the mean falls below 1/2, the best J is exactly 1/2).
+
+Takeaway: every "some class has few X" lemma is equivalent to the bound at the critical N. The Half Lemma is the only non-circular route found, and its choice of J and half needs non-local geometry.
+
+Write-ups (HALF.md, ROUND4.md), scripts and counterexamples: https://gist.github.com/SeanHiseman/285e10e8d7a0c6bf62909bc1f3281b73

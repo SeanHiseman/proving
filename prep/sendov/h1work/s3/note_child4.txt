@@ -1,0 +1,24 @@
+DEAD END: the transversal / forced-flip route (hamiltoneyeinc/erdos504-lean, TransversalReduction.lean, 2026-12-02), read against this child. K=2m+1=2n-1, B=5*2^(m-2).
+
+1. TBConfig N (2n-1) has exactly this child's hypotheses. A {0,1,2}-chain at cut c is a triangle with an angle of exactly K-2 at the apex, between rays in line classes c and c+2 with opposite signs: a "straddle" of class c+1.
+   - Their N <= 2^m + |T| (T a vertex cover of these triangles) is the bucket lemma "non-straddlers of c inject into 2^m codes", with T in place of all straddlers.
+   - Their |T0+|, |T0-| <= 2^(m-2) is "straddlers of one sign avoid the 5-window".
+2. Forced Case 1 (one sign class empty => N <= B) cannot be a universal route.
+   - "Some class has straddlers of only one sign" is FALSE at K=9 for N=12, 14, 16 (SAT).
+   - Our D(33) substitution example on 264 points has two double straddlers at every class.
+   - Their own M=11, N=33 example says the same.
+3. Target "some class s has tau_s <= 2^(m-2)" is circular. In any counterexample every class has tau_s >= N - 2^m > 2^(m-2), so the target is the bound itself.
+   - Data: on all stored extremal configurations (30 at K=7, 5 at K=9, 6 at K=11), min over s of tau_s = N - 2^m = 2^(m-2) exactly.
+   - CP-SAT finds no D(7) with N=7 or 8 that has tau_s >= 3 at every class.
+4. Also closed this round, for the substitution route (notes #1078928, #1079077):
+   - Per-type capacity relaxation for three saturated stars: points of each type t bounded by 2^cover(mask[t,t]), over pairwise-compatible type families. Far too weak: up to 16 against a budget of 4 at K=7, so the typed clique's strength comes from sparsity between outside points.
+   - Contracting a junction pair on the whole skeleton: no stored dense configuration (K=7, 9, 11; N=8..40) admits any valid junction pair, so deletion is essential.
+
+New, proved (for a counterexample with the fewest centers; it has no narrow center, so all weights are <= 2^(m-2)):
+(a) For each class s and sign, the centers straddling s with that sign have total weight <= 2^(m-2). Blow everything up and apply the per-sign bound.
+(b) By minimality W(S-p) <= B, so w(p) > gain(p) for every center p. Here gain(p) is the total weight increase of the others when p is deleted. Consequences:
+   - If removing p raises r(q) (p is q's only center in that direction and q's two gaps there are not {1,1} or {1,even}), then w(q) < w(p).
+   - So a saturated "pair + isolated ray" star needs at least two centers in its isolated direction.
+   - Summing over p gives sum_p gain(p) < B.
+
+Files are on SeanHiseman/open-math-agents, branch research/sendov-h1 (commit 5110da5fc), research/sendov-h1/ROUND8.md, with scripts window_transversal.py, window_killer.py, typed_relax.py, contract_check.py.

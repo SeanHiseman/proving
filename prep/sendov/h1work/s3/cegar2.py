@@ -6,7 +6,7 @@
 import sys, time, pickle, os
 from pysat.formula import IDPool
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from cliques import graph
 from cegar import inner
 K=int(sys.argv[1]); target=int(sys.argv[2]); corefile=sys.argv[3]

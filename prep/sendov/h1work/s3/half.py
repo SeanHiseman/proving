@@ -4,8 +4,8 @@
 # contracted junctions strictly inside the shorter arc (junction j inside iff both j and j+1 directions,
 # taken mod K as lines, lie on the arc... computed on Z/2K). New angle a - jin must be <= K-4.
 import sys, itertools, random
-from pysat.formula import WCNF
-from pysat.examples.rc2 import RC2
+from mycard import WCNF
+from mycard import RC2
 from cliques import graph, all_cliques
 from trisat import check
 def arc_junctions(d,e,K):

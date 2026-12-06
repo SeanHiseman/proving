@@ -2,7 +2,7 @@
 import sys, time
 from pysat.formula import IDPool
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from cliques import graph
 K=int(sys.argv[1]); t=int(sys.argv[2]); M=2*K
 V,adj=graph(K); n=len(V); idx={S:i for i,S in enumerate(V)}

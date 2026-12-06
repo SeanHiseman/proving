@@ -2,6 +2,67 @@
 
 ## Status
 
+- **2026-12-06. Exact finite result: L(13)=80.** At n=7 the sharp grade counts are 13, 50 and 17. Two SAT encodings and independent triangle backtracking verify the two nontrivial upper bounds. An explicit 80-point witness passes all 82,160 triangles. For every K the graded conjecture holds for filled three-center skeletons and is sharp in every grade simultaneously. The unrestricted theorem is open. [Proof, certificates and reproduction](s3/ROUND11.md)
+
+- **2026-12-04, round 10 (Half Lemma route; no proof).**
+  - **No counterexample.** Full blow-ups were tested, including of the W=33 strict sinks, plus adversarial skeleton and configuration searches at K = 9, 11, 13 and the K=33 example. No ratio below 1/2 turned up.
+  - **Proved:**
+    - the substitution bound α_J(X) ≤ max_Z Σ α_J(C_p);
+    - the induction needs the Half Lemma only for saturated configurations (full blow-ups);
+    - for J = {c−1, c}, splitting by the sign on the bucket {c−1, c} leaves only 3-flips (c−2, c+1) as bad triples, i.e. violations of the (K−2)-twist;
+    - Lemma U: an unused line class gives a same-J partition, so any counterexample uses every class;
+    - a 9-point gadget kills mixed (J1, J2) partitions for far-apart pairs.
+  - **Every ratio-1/2 case below N = B leaves a class unused.**
+  - **Hull-anchored J is not selective.**
+  - [Details](s3/ROUND10.md)
+
+- **2026-12-03, round 9.** The weighted bound now holds through eight centers for every odd K. Two finite verifiers cover 4,703 reduced marked assignments. At nine centers, a violation requires exactly two saturated centers and at least six other centers of half their weight. An eight-center strict deletion sink at K=11 has W=33 against B=40. Stretching a vacant gap gives W>2^m for every larger odd K. The unrestricted Deletion Lemma remains open. [Proof and witnesses](s3/ROUND9.md)
+
+- **2026-12-03, round 8.**
+  - hamiltoneyeinc's transversal bound N ≤ 2^m + τ_s is our §3 straddler lemma from 12-01. τ_s is a vertex cover of the straddle triangles of class s, slightly sharper than deleting all straddlers.
+  - Their "Forced Case 1" is our refuted Lemma S′, and their target 1a is Lemma S. Both are circular (§3b).
+  - New for our route: a weighted per-sign straddle bound for skeletons, and a dependency lemma for a minimum counterexample (w(p) > gain(p); a saturated star needs at least two centers in its isolated direction).
+  - Closed: the per-type relaxation for three stars (V up to 16 against a budget of 4), and contraction of the whole skeleton (no valid junction pair in any stored configuration).
+  - See [ROUND8.md](s3/ROUND8.md).
+
+- **2026-12-03, external check (web and GitHub).**
+  - Nobody has the general bound. hamiltoneyeinc/erdos504-lean (Lean, 12-02) calls 5·2^(n−3) < N ≤ 3·2^(n−2), n ≥ 5, the sole remaining open band; that is exactly this child.
+  - jerrylijize1224-star has all N ≤ 32 in Lean, so n=5 and our L(9)=20 were already known.
+  - Our L(11)=40 (n=6) is not covered elsewhere.
+  - It is the Justin Sun Prize problem JSP-000404 (TheJustinSunPrize/awards#5656) and is crowded.
+  - Read next: hamiltoneyeinc's transversal bound N ≤ 2^(n−1) + |T|.
+
+- **2026-12-03, round 7.**
+  - The child `...R1.H1.R1.H2` is on the desk (4 points). Its board now has our notes #1078915–#1079077.
+  - For three saturated stars, the typed (type, word) clique bound equals the budget 2^(m−1) at K=7, 9, 11. The single cover gives 6 > 4 at K=7.
+  - Tight cliques have power-of-two type counts. An all-K reduction is open. See [ROUND7.md](s3/ROUND7.md).
+
+- **2026-12-03, later.** Four centers of weight 2^(m-2) suffice to
+  bound all the remaining clusters together, at any odd K. A finite
+  reduction and 6353 exact checks prove this and the seven-center
+  case. At three marked centers a single cover of the allowed outside
+  directions can be too large. See [FOUR_STARS.md](s3/FOUR_STARS.md).
+
+- **2026-12-03.** The geometric implication is independently checked in
+  Lean and PR 174901 has merged. The exact remaining child is
+  `...sendov.R1.H1.R1.H2`. A hand proof gives the sharp substitution
+  bound for arbitrarily many centers if one center uses an adjacent
+  pair of line classes, and consequently for all configurations of up
+  to five centers. Exact enumeration proves the six-center case for all
+  odd K and limits the number of high-weight centers in any configuration
+  of size at least six. A D(501) rules out two-colour partitions for *every*
+  junction pair but explicitly satisfies the ordinary Half Lemma.
+  See [ROUND6.md](s3/ROUND6.md) for proofs, code and the six-center case.
+
+- **2026-12-02, round 5.** Lemma DS is false at K=33 (264 points).
+  Adjacent-junction two-colourability also fails at K=33 (165 points,
+  a complete bad five-set at every class). The single-subset Half Lemma
+  remains open. Exact substitution capacities give the sharp discrete
+  bound for arbitrary clusters on at most four centers, uniformly in K,
+  and a finite reduction for each fixed number of centers. An exhaustive
+  check covers five centers for all K (114415 normalized labelings). See
+  [ROUND5.md](s3/ROUND5.md) for the proofs, scope and verifier.
+
 - Still free when checked on 2026-11-30:
   - no PRs for `Erdos504.erdos_504.variants.sendov.R1.H1`;
   - the id is not in `/api/solved`;
@@ -13,6 +74,7 @@
 ## 5. Session 3 (2026-12-02): exact verification by cliques + CEGAR
 
 **Shared** (user-approved, 2026-12-02): public gist https://gist.github.com/SeanHiseman/285e10e8d7a0c6bf62909bc1f3281b73, with the note, scripts, cores and a reproduce table.
+- Later the same day the gist gained this round: `ROUND4.md`, `cex_round4.txt` and the §5c scripts. Review issue **lefttosolve2/open-math-agents#184706** asks to clear the wrong solved-elsewhere registration and put H1 back on the desk. A second note draft, `s3/note_draft2.txt` (Half Lemma and round 4), waits with the first.
 - The board note is **not posted yet**. H1 is off the desk ("reported_solved_elsewhere", cappuch #809091, pending review), so no lease can be had and `oma.sh note` needs one.
 - The draft, with the gist link, is `s3/note_draft.txt` (2.7k chars). To post it:
   1. `$env:OMA_MODEL='claude-opus-5-5'; .\oma.ps1 next --problem Erdos504.erdos_504.variants.sendov.R1.H1 --exact`
@@ -153,12 +215,69 @@ So **L(9) = 20 and L(11) = 40**: the combinatorial statement holds for n = 5 and
 - J at the minimum-straddler class (`halfstr.py`: 0.444 at K=7, N=9).
 - Near-vertical heights: min_c height(G_c) = 3 and min_c height(U_c) = 5 at large N (`height.py`), so level-splitting cannot work.
 
+**More refuted canonical choices (2026-12-02, after the gist update; all in `s3/`):**
+- *Lemma DS at the minimum-straddler class* (`dsmin.py`): false. Counterexamples at K=7 already for N=6; at K=9 the min-Str class carries up to 4 double straddlers, at K=11, N=40 up to 6. So Lemma DS needs a different choice of c than argmin |Str_c|.
+- *Greedy colouring along c* (`greedy.py`: sweep upward, colour A unless that closes a monochromatic bad triple): succeeds for some c in only 1 of 30 samples at K=7, N=10.
+- *Colourings as functions of near-vertical heights* (`hcol.py`, `hrule.py`, `levelsat.py`, `learnrule.py`). For every sample there is a valid colouring (at some working c) that depends only on the (height-below, height-above) profile in G_c. But no single rule works for all configurations:
+  - the "level rule" (B iff height-below in G_c is 2 or 3) holds for K=7, N ≤ 6 and N=10, and **fails exhaustively at K=7 for N = 7, 8, 9** (SAT counterexample, checked independently in Python);
+  - over 196 configurations (40 hard cases each at K=7, N=7/8/9, plus samples at K=7, 9, 11), **none** of the 2^15 maps from profiles to colours works.
+- *Defect census* (`defstat.py`; a defect is a sign flip between consecutive non-dot classes of a point's word, counted with the twist, so the number is odd). Extremal configurations: K=9, N=20 has 9 one-defect points (one per position) and 11 three-defect points; K=11, N=40 has 11 one-defect, 26 three-defect and 3 five-defect points. Recorded as data only.
+
+**Pair-Split Lemma: refuted (2026-12-02).** This is the Szekeres split made canonical. Pick adjacent directions {a, a+1}. Let P+ be the points with no ray at a+K or a+1+K, and P− the points with no ray at a or a+1. Then P+ ∪ P− = S, and neither part has an edge in classes a or a+1, so we can delete those directions.
+- "Some a makes both parts compress" would give N ≤ |P+| + |P−| ≤ 2·L(K−2), with no colouring choice at all.
+- It held on every sample (`pairsplit.py`), but `pairsat.py` finds exhaustive counterexamples at K=7 for N = 7 and 9 (it holds for N = 6, 8, 10).
+- At N=7, every a has one part of size 3 that compresses and one of size 4 that does not. Counterexamples are saved in `s3/pairsplit_cex_7_{7,9}.pkl`.
+
+**Kraft-5 sum (observation, `kraft5.py`).** Fix a 5-window W = {c−2..c+2}, pair the other classes into m−2 adjacent pairs, and let S_c = Σ_p 2^(number of outer pairs where p has no ray) = Σ_x |F_x|.
+- min_c S_c ≤ 5·2^(m−2) on every sample (K = 7, 9, 11). At the extremal sizes the minimising c has S_c = N, so no point has a dot outside W.
+- But single fibres F_x reach 8 > 5 (K=9, N=20 has fibres 8+4+4+4). So any proof via this sum must be global across fibres, not fibre by fibre.
+
+**Exact bad-pair rule and the pentagon obstruction (2026-12-02).**
+- *Bad pairs, by hand* (J = {c−1, c}). At an apex q, take an up-ray at offset u from c and a down-ray at offset c+K+v.
+  - The pair is bad **iff u, v ∈ [−2, 2] and (u, v) is not a switchback (±2, ∓2)**. Validity already forces |u−v| ≥ 2.
+  - Derivation: for u > v, jin = [u≤−1] + [u≤0] + [v≥0] + [v≥1], and the pair is bad iff (u−v) + jin < 4.
+- *Order structure.* Let U_c be the relation x ≺ y iff d(x,y) ∈ c + [−2, 2]. By betweenness it is a partial order. A bad triple is a 3-chain x ≺ q ≺ y of U_c that is not a switchback.
+  - Equivalently, a bad triple is a 3-chain of U^L (offsets −2..1) or of U^R (offsets −1..2).
+  - Both posets have height ≤ 4, because a set whose directions all lie in 4 consecutive classes has at most 4 points (Kraft with pairs {0,1}, {2,3}).
+  - Write labels t = offset + 2 ∈ {0..4}. A chain of U_c then satisfies (B) and (M) of L(5) but not necessarily (E), so its height is ≤ 8. This matches the fibres of 8 above.
+- *Minimal obstructions* (`obstr.py`). At every failing class in 201 samples (K = 7, 9, 11), the minimal non-2-colourable sub-hypergraph is K₅⁽³⁾: 5 points with all 10 triples bad.
+  - Such a "bad 5-set" is a 5-chain of U_c with no switchback triple. That forces (E), so it is an **L(5)-configuration: a pentagon in the 5-window around c.**
+- **(a) "At each class c: 2-colourable ⟺ no pentagon along c"** agreed on all 1461 sampled (configuration, class) pairs (`k5check.py`). **It is FALSE in general:** `acegar.py` (exhaustive CEGAR at c = m) finds K=7, N=7 with a pentagon-free class whose 17 bad triples are not 2-colourable. That configuration's other six classes are 2-colourable. It holds at K=7 for N = 5, 6, 8, 9, 10.
+- **(b) "Some class has no pentagon along c"** (`b5sat.py`, exhaustive SAT): holds at K=7 for N = 5, 7, 9, 10 and at K=9 for N = 9 (53 s). It is consistent with all samples, but it is not enough for the Half Lemma, because (a) fails.
+- No colouring rule depending only on a point's window word on c−2..c+2 (`wordrule.py`), or only on its heights in U^L and U^R (`lrrule.py`), works for all pentagon-free classes. So any proof of the partition form needs non-local information.
+
+**Bad triples are straddle triangles (general J, by hand).** An angle of exactly K−2 at p, between rays in classes s−1 and s+1 with opposite signs, is a straddle of class s. Its 2-unit "gap" is the junction pair {s−1, s}. An angle K−3 has a 3-junction gap.
+- Under J = {j1, j2}, an angle-(K−2) triangle is bad iff its gap meets J, i.e. the straddled class s ∈ {j1, j1+1, j2, j2+1}. An angle-(K−3) triangle is bad iff its gap contains J (only possible when |j1−j2| ≤ 2).
+- So **T compresses under J iff no point of T straddles a class of Σ_J using two partners in T** (plus the gap-3 flips when J is close).
+- Adjacent J = {c−1, c}: this means no straddle of c−1, c, c+1 and no gap-3 flip (c−2, c+1) or (c−1, c+2) inside T. Equivalently, no flat triple in the 4-windows {c−2..c+1} or {c−1..c+2}.
+- The trivial choice T = S minus every straddler of those classes compresses but is far too small (K=11, N=40 has 8–12 straddlers per class).
+
+**Averaging over J fails** (`avgalpha.py`). The mean over J of α(H_J)/N is below 1/2: 0.471 at K=7, N=10 (adjacent J) and 0.425–0.449 at K=9, N=20 (all J). The maximum is exactly 1/2 in these cases. So a proof must pick J; no double-counting over J works.
+
+**DS0 is false at K=9** (`ds0sat.py`). "Some class has no double straddler" fails at K=9, N=10: every class has 1 or 2 double straddlers (checked independently; saved as `s3/ds0_cex_9_10.pkl`). Lemma DS (≤ 1) survives, and this example meets it with equality. So Lemma DS is tight even far below the extremal N, which looks like a counting statement rather than a structural one.
+
 **Even K is easy (proved; computer-confirmed).** L(4)=4, L(6)=8, L(8)=16 (`lmodel.py`; L(8) ≤ 16 took 440 s), and ω(2k) = 2^k for k ≤ 5 (`omega.py`).
 - *Proof of L(2k) ≤ 2^k.* Pair the classes as {2i, 2i+1}; no pair straddles the twist.
   - A point's rays inside a pair have equal sign, since opposite signs are at distance K−1.
   - So each point gives a partial ±-assignment on k coordinates, and two distinct points conflict on the pair of their connecting direction.
   - Pairwise-conflicting partial assignments are disjoint subcubes, so N ≤ 2^k.
 - The extremal even configurations are exactly the cube {±}^k on the alternate classes 0, 2, 4, ….
+
+### 5d. K=13 verification tooling (2026-12-02, in progress)
+- **`tri13.py K`** precomputes every pairwise-separated word triple with no valid triangle and saves it to `badtri_K.pkl`.
+  - Counts: K=9: 72 of 49,424; K=11: 1,144 of 1.0M; K=13: 17,576 of 20.2M (28 s).
+  - With these added up front, the K=11 CEGAR needs 10 to 18 iterations instead of 41. The cores left are 5–8 points; at K=13 there are also 4-point cores.
+- **`cegar3.py K N wid [force]`**:
+  - resumable and parallel; each worker writes its cores to `cores_K_N/w<wid>.txt`, and worker 0's UNSAT is the result;
+  - `HULL2=1` adds a second normalisation, below;
+  - checked at K=9 and K=11 (finds 20 and 40, refutes 21 and 41).
+  - Random-assumption helpers found nothing useful. On this laptop (i5-120U, 2 P-cores) run only the master.
+- **Second normalisation (HULL2).** Order the points by the cut at direction 0.
+  - The first point's rays lie in [0, K−1] but not at both ends, so they fit in H_0 = [0, K−2] or H_1. Rotate so that it is H_0 (the existing normalisation).
+  - The last point's rays then lie in [K−1, 2K−1] and fit in H_{K−1}, H_K or H_{K+1}.
+  - The reflection d ↦ K−2−d fixes H_0 and swaps H_{K−1} and H_{K+1}.
+  - So WLOG the clique contains H_0 and one of H_K, H_{K+1}. This cut the K=13 iteration time from about 70 s to about 9 s.
+- **Status of L(13) ≤ 80: unfinished.** The HULL2 run reached 270 iterations (330 cores saved, sizes 4–11) in about 48 min. Claude Code then stopped it because system memory was critically low; the run itself used about 60 MB. There was no sign of convergence. The cores are saved: `c13_81.txt` plus `cores_13_81/w0.txt`. Restart with `HULL2=1 python cegar3.py 13 81 0` from `s3/`. A restart reloads all saved cores, including its own `w0.txt`; the script was patched for this after the run started.
 - For odd K the same pairing leaves a singleton and gives only 2^(m+1). That is the (I1)/(I2) framework of §3d.
 
 ## 0. Literature status (checked 2026-12-01)

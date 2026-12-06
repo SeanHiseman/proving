@@ -3,7 +3,7 @@
 import sys, random, pickle, time
 from pysat.formula import IDPool
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from cliques import graph
 from trisat import check
 from cegar import inner

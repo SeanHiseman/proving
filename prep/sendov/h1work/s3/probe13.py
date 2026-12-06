@@ -1,7 +1,7 @@
 import time, pickle
 from pysat.formula import IDPool
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from cliques import graph
 from cegar import inner
 from trisat import check

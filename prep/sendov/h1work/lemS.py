@@ -1,5 +1,8 @@
 import sys, itertools, time
-from pysat.card import CardEnc, EncType
+try:
+    from pysat.card import CardEnc, EncType
+except ImportError:   # pycard DLL blocked by Application Control: use the pure-Python stand-in in s3/mycard.py
+    import sys as _s, os as _o; _s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'s3')); from mycard import CardEnc, EncType
 from pysat.solvers import Solver
 from satmodel import encode
 K=int(sys.argv[1]); N=int(sys.argv[2]); T=int(sys.argv[3])  # require |Str_c|>=T for all c

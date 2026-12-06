@@ -4,7 +4,7 @@
 import sys, itertools, time
 sys.path.insert(0,'..')
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+from mycard import CardEnc, EncType
 from lmodel import encode
 def build(K,N,heavy,need=2,typespec=None):
     K2=2*K; cl,pool,T=encode(K,N)

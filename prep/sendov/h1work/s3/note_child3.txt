@@ -1,0 +1,21 @@
+DONE: (rounds 5-6, 2026-12-02/03; proofs by hand plus exhaustive integer checks; not Lean; SeanHiseman) Substitution route to this child. K=2m+1, target 5*2^(m-2).
+
+Exact capacity (proved): replace each vertex p of a D(K) skeleton by a cluster with constant cross directions. The largest total is W = sum_p 2^r(p), where r(p) = sum over gaps g between consecutive incident line classes at p of max(0, floor(g/2)-1). Since W >= number of vertices, the child is EQUIVALENT to W <= 5*2^(m-2) for every skeleton; a minimal counterexample skeleton is prime (no proper module).
+
+Proved for every odd K:
+- two narrow centers (line classes in an adjacent pair): bound holds, any number of centers;
+- one narrow center: bound holds, any number of centers (hand proof: split the first group by a positive ray at label 2; the rest is <= 2^(m-2) + 2^(m-1) and the narrow cluster <= 2^(m-1));
+- all skeletons with <= 5 centers by hand (non-narrow weight <= 2^(m-2)); 5 centers also by 114,415-case enumeration;
+- 6 centers: gap reduction to K <= 45, then 51,295 rooted star cliques, none admits a sixth point;
+- four saturated centers (weight 2^(m-2)) bound all remaining clusters together: finite reduction to K <= 33 plus 6,353 assignments. Hence all skeletons with <= 7 centers. A minimal counterexample needs >= 8 centers, and at 8 exactly three saturated plus >= 4 of half weight.
+
+Refuted (explicit configurations, verified triangle by triangle):
+- Lemma DS (some class has <= 1 double straddler): D(33) on 264 points;
+- two-colour partition at adjacent junctions: D(33) on 165 points;
+- two-colour partition at ANY junction pair: D(501) on 1,993,479 points (it still has a compressible half, so the single-subset Half Lemma, L(K) <= 2L(K-2), stays open).
+
+Also: the merged geometric reduction (PR 174901) rechecked locally; axioms propext, Classical.choice, Quot.sound only.
+
+Open: skeletons with many light centers; three saturated stars need counting that keeps separate direction masks per type pair (four_stars.py 3 shows a single cover overshoots at K=7).
+
+Write-ups ROUND5.md, ROUND6.md, FOUR_STARS.md and all verifiers: https://gist.github.com/SeanHiseman/285e10e8d7a0c6bf62909bc1f3281b73 and branch research/sendov-h1 of github.com/SeanHiseman/open-math-agents.

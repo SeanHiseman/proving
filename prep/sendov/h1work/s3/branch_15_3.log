@@ -1,0 +1,14 @@
+K=15 c=3 limit=85: 550 words, 7 seed rows, 310 images
+branch 1 root 0: closed after 0 cores, 540 neighbors, 2311s
+branch 2 root 1: closed after 0 cores, 507 neighbors, 2311s
+branch 3 root 4: closed after 0 cores, 446 neighbors, 2311s
+branch 4 root 7: 75 groups < 85, closed
+branch 5 root 10: 66 groups < 85, closed
+branch 6 root 14: 60 groups < 85, closed
+branch 7 root 20: 47 groups < 85, closed
+branch 8 root 25: 37 groups < 85, closed
+branch 9 root 29: 31 groups < 85, closed
+branch 10 root 41: 22 groups < 85, closed
+branch 11 root 46: 9 groups < 85, closed
+branch 12 root 74: 4 groups < 85, closed
+UNSAT K=15 c=3: no 86 grade-3 points; 12 branches, 0 new cores, 2311s

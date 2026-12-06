@@ -1,7 +1,10 @@
 # search config where for every c: DS_c>=2 or DS_{c+1}>=2  (i.e. no adjacent pair of DS<=1 classes)
 import sys, itertools, time
 from pysat.solvers import Solver
-from pysat.card import CardEnc, EncType
+try:
+    from pysat.card import CardEnc, EncType
+except ImportError:   # pycard DLL blocked by Application Control: use the pure-Python stand-in in s3/mycard.py
+    import sys as _s, os as _o; _s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'s3')); from mycard import CardEnc, EncType
 from lmodel import encode
 K=int(sys.argv[1]); N=int(sys.argv[2]); K2=2*K
 cl,pool,TT=encode(K,N)

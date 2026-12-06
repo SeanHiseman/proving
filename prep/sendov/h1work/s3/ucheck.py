@@ -1,8 +1,8 @@
 # For configs S: for each class c and sign s, U_s(c) = {p : p has no ray at (c,s)} (U_+ ∪ U_- = S, and
 # U_s(c) has no class-c edges). Test: is U_s(c) compressible under J={c-1,c}? largest compressible subset?
 import sys, itertools, random
-from pysat.formula import WCNF
-from pysat.examples.rc2 import RC2
+from mycard import WCNF
+from mycard import RC2
 from cliques import graph
 from trisat import check
 from halfpart import badtriples

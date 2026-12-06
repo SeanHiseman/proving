@@ -1,8 +1,8 @@
 # alpha(G_c): largest set with no edge in directions {c-1,c,c+1} (as lines). Such a set is compressible
 # under J={c-1,c}. Is max_c alpha(G_c) >= N/2 ?
 import sys, random
-from pysat.formula import WCNF
-from pysat.examples.rc2 import RC2
+from mycard import WCNF
+from mycard import RC2
 from cliques import graph
 from trisat import check
 def alpha(K,N,conf,c):
