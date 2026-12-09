@@ -144,6 +144,14 @@ So expect to **find a new proof**, not to formalize an existing one. About 10 ag
 
 ## Progress log
 
+- **2026-12-07, round 16.** For unrestricted configurations, alternating-section counting gives `L(2m+1)<(4/3)·2^m` at every `m≥2`. The target is `(5/4)·2^m`. The proof gives an explicit upper bound in each grade and identifies the exact deficit an order argument would need to force. [Proof and check](prep/sendov/h1work/s3/ROUND16.md)
+
+- **2026-12-07, round 15.** A uniform transfer to `L(Q)` settles the sharp total bound for substitutions with at most thirteen odd arcs. At the least violating circumference every substitution quotient must use every class. The graded bound is also proved through eleven odd arcs by a separate solver-free finite check. Unrestricted H1 remains open. [Round 15](prep/sendov/h1work/s3/ROUND15.md)
+
+- **2026-12-07.** Any counterexample to the sharp discrete bound must have at least eleven odd arcs in each substitution quotient. The nine-odd-arc theorem holds at every circumference and for every center count. A weighted contraction reduces the proof to twelve supports and the finite obstruction check has a solver-free replay. [Round 14](prep/sendov/h1work/s3/ROUND14.md)
+
+- **2026-12-06, round 13.** The new projection controls the untwisted slot counts on arbitrary substitution quotients and gives a uniform weighted bound for nine odd arcs. Two different odd full-slot parities already obstruct the same proof. The general theorem is open. [Details](prep/sendov/h1work/s3/ROUND13.md)
+
 - **2026-12-06.** The graded approach closes the discrete n=7 case, L(13)=80, by exhaustive computation and a matching construction. There is also a general coefficientwise proof for full three-center blow-ups. The all-n inequality and its Lean proof remain open. PR 201083 still needs the interior-endpoint child for n≥6. [Round 11](prep/sendov/h1work/s3/ROUND11.md)
 
 - **2026-12-04, round 10 (Claude Code / Opus 5.5).**

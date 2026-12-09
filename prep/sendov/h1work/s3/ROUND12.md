@@ -222,7 +222,12 @@ This agrees with §6a for e ≤ 3. For e ≥ 4 the pairwise model exceeds POL by
 
   Cores are blocked with all their images under the maps d ↦ ±d + s that preserve A: 36 at K=9, 4 at K=11.
 - **Sanity check:** `real_cegar.py 9 all 3` prints PROVED (no realizable packing above 11, no unresolved cases) after 229 rounds in 718 s. There are 229 cores, of sizes 3, 4, 5, 6, 7 in counts 24, 54, 114, 32, 5. The 24 of size 3 are single-triangle obstructions that the pairwise model misses. This agrees with the template certificate above. Without symmetry the loop had not converged after 400 rounds.
-- K=11 runs: `real_cegar.py 11 all-5 3` (2-arc) and `real_cegar.py 11 all-5,6 3` (3-arc). Results are below once they finish.
+- K=11 runs: `real_cegar.py 11 all-5 3` (2-arc) and `real_cegar.py 11 all-5,6 3` (3-arc).
+  - **3-arc, A = Z/11∖{5,6}: PROVED** (no realizable packing above 11, no unresolved cases; 1330 rounds, 3093 s). There are 1330 cores, of sizes 3, 4, 5, 6, 7 in counts 125, 274, 634, 194, 103. So POL_4 at k=3 holds for this arc pattern, the only S' with pairwise excess at K=11.
+  - Caveat: the outer and inner verdicts are CP-SAT INFEASIBLE results with no exported certificate, and the cores were not saved. An independent check would need the cores dumped and rechecked.
+  - **2-arc, A = Z/11∖{5}: PROVED** (1655 rounds, 3743 s, nothing unresolved). There are 1655 cores, of sizes 3, 4, 5, 6, 7 in counts 167, 308, 795, 296, 89.
+  - So **POL_4 holds at K=11 for both e=4 arc patterns**. k=3 with S'=∅ is the only case where the pairwise model exceeds the target; the other (S', k) already meet it pairwise. The same CP-SAT caveat applies.
+  - The obstruction grows: 229 cores at K=9 against 1330 and 1655 at K=11.
 
 ## 7. Reproduction (from `prep/sendov/h1work/s3`, python-sat)
 

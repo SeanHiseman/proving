@@ -1,0 +1,13 @@
+N=12 insert at 0: UNSAT
+N=12 insert at 1: UNSAT
+N=12 insert at 2: UNSAT
+N=12 insert at 3: UNSAT
+N=12 insert at 4: UNSAT
+N=12 insert at 5: UNSAT
+N=12 insert at 6: UNSAT
+N=12 insert at 7: UNSAT
+N=12 insert at 8: UNSAT
+N=12 insert at 9: UNSAT
+N=12 insert at 10: UNSAT
+N=12 insert at 11: UNSAT
+stopped: no one-point extension of the N=11 witness fails the lemma (within the caps)

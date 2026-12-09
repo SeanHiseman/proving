@@ -1,0 +1,62 @@
+try 2: new witness #1
+try 3: new witness #2
+try 4: new witness #3
+try 5: new witness #4
+try 6: new witness #5
+try 7: new witness #6
+try 8: new witness #7
+try 9: new witness #8
+try 10: new witness #9
+try 11: new witness #10
+try 14: new witness #11
+try 15: new witness #12
+try 16: new witness #13
+try 17: new witness #14
+try 18: new witness #15
+try 19: new witness #16
+try 20: new witness #17
+try 21: new witness #18
+try 25: new witness #19
+try 26: new witness #20
+try 28: new witness #21
+try 29: new witness #22
+try 30: new witness #23
+try 31: new witness #24
+try 32: new witness #25
+try 33: new witness #26
+try 34: new witness #27
+try 35: new witness #28
+try 36: new witness #29
+try 37: new witness #30
+30 distinct witnesses at K=9 N=11 (30 invariants) after 39 tries
+witness #1: grows to nothing; last step no extension
+witness #2: grows to nothing; last step no extension
+witness #3: grows to nothing; last step no extension
+witness #4: grows to nothing; last step no extension
+witness #5: grows to nothing; last step no extension
+witness #6: grows to nothing; last step no extension
+witness #7: grows to nothing; last step no extension
+witness #8: grows to nothing; last step no extension
+witness #9: grows to nothing; last step no extension
+witness #10: grows to nothing; last step no extension
+witness #11: grows to nothing; last step no extension
+witness #12: grows to nothing; last step no extension
+witness #13: grows to nothing; last step no extension
+witness #14: grows to nothing; last step no extension
+witness #15: grows to nothing; last step no extension
+witness #16: grows to nothing; last step no extension
+witness #17: grows to nothing; last step no extension
+witness #18: grows to nothing; last step no extension
+witness #19: grows to nothing; last step no extension
+witness #20: grows to nothing; last step no extension
+witness #21: grows to nothing; last step no extension
+witness #22: grows to nothing; last step no extension
+witness #23: grows to nothing; last step no extension
+witness #24: grows to nothing; last step no extension
+witness #25: grows to nothing; last step no extension
+witness #26: grows to nothing; last step no extension
+witness #27: grows to nothing; last step no extension
+witness #28: grows to nothing; last step no extension
+witness #29: grows to nothing; last step no extension
+witness #30: grows to nothing; last step no extension
+exit 0

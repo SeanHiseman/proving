@@ -1,0 +1,4 @@
+== K=9 N=12 cap 2700s 19:59:16
+K=9 N=12 plain=False vars=19182 clauses=111010
+UNSAT
+exit 0 20:32:11

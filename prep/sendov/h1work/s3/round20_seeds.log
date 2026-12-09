@@ -1,0 +1,36 @@
+circulant 5
+circulant 11 no failing extension
+direct 13 no failing extension
+raw_lift_control 11 no failing extension
+raw lifts checked bucket_cex_9_11_many.json 1 55
+raw lifts checked bucket_cex_9_11_many.json 2 110
+raw lifts checked bucket_cex_9_11_many.json 3 165
+raw lifts checked bucket_cex_9_11_many.json 4 220
+raw lifts checked bucket_cex_9_11_many.json 5 275
+raw lifts checked bucket_cex_9_11_many.json 6 330
+raw lifts checked bucket_cex_9_11_many.json 7 385
+raw lifts checked bucket_cex_9_11_many.json 8 440
+raw lifts checked bucket_cex_9_11_many.json 9 495
+raw lifts checked bucket_cex_9_11_many.json 10 550
+raw lifts checked bucket_cex_9_11_many.json 11 605
+raw lifts checked bucket_cex_9_11_many.json 12 660
+raw lifts checked bucket_cex_9_11_many.json 13 715
+raw lifts checked bucket_cex_9_11_many.json 14 770
+raw lifts checked bucket_cex_9_11_many.json 15 825
+raw lifts checked bucket_cex_9_11_many.json 16 880
+raw lifts checked bucket_cex_9_11_many.json 17 935
+raw lifts checked bucket_cex_9_11_many.json 18 990
+raw lifts checked bucket_cex_9_11_many.json 19 1045
+raw lifts checked bucket_cex_9_11_many.json 20 1100
+raw lifts checked bucket_cex_9_11_many.json 21 1155
+raw lifts checked bucket_cex_9_11_many.json 22 1210
+raw lifts checked bucket_cex_9_11_many.json 23 1265
+raw lifts checked bucket_cex_9_11_many.json 24 1320
+raw lifts checked bucket_cex_9_11_many.json 25 1375
+raw lifts checked bucket_cex_9_11_many.json 26 1430
+raw lifts checked bucket_cex_9_11_many.json 27 1485
+raw lifts checked bucket_cex_9_11_many.json 28 1540
+raw lifts checked bucket_cex_9_11_many.json 29 1595
+raw lifts checked bucket_cex_9_11_many.json 30 1650
+raw lifts checked bucket_cex_9_11.json 1 1705
+raw lifts by missing class count Counter({2: 1705})

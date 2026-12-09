@@ -1,0 +1,5 @@
+try 0: new witness #1
+try 1: new witness #2
+2 distinct witnesses at K=11 N=13 (2 invariants) after 3 tries
+witness #1: grows to nothing; last step no extension
+witness #2: grows to nothing; last step no extension

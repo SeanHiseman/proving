@@ -2,6 +2,16 @@
 
 ## Status
 
+- **Round 16, order tests.** A single five-box partition of a three-dimensional sign face excludes all 376 exceptional families through eleven regions. At thirteen regions an 81-word family admits orders on *every* four-face (39,075 nontrivial restrictions) but fails on a five-face. Its grade counts are 13, 51, 17. Independent four-face feasibility therefore fails for total cardinality as well as grades. [Witnesses and reproduction](s3/ROUND16.md)
+
+- **2026-12-07, round 16. Unrestricted hand bound.** `L(2m+1)<(4/3)·2^m` for all `m≥2`, including dense prime skeletons. Counting completions of grade-`k` words on alternating positions gives `(2m+1−k) N_k ≤ 2(2m+1) C(m,k)`. Summing the odd grades with a binomial moment estimate gives the constant. The proposed `(5/4)·2^m` and the full Lean target remain open. [Argument, exact grade deficits and verification](s3/ROUND16.md)
+
+- **2026-12-07, round 15.** For any skeleton on at least two centers with `q` odd arcs, any odd `Q≥5` between `q` and `K` gives the sharp transfer `W≤2^((K−Q)/2)L(Q)`. Every fixed-slot assignment projects using its physical signs. The bookkeeping signs make each two-adjacent-class edge graph bipartite, excluding every possible bad projected triangle. This hand proof and `L(13)=80` establish the total bound for arbitrary substitutions with at most **thirteen odd arcs**. Separately, seven solver-free order obstructions prove every conjectured grade bound through **eleven odd arcs**. At the first violating circumference every quotient would use every class. No unrestricted proof or Lean solution. [Proof and commands](s3/ROUND15.md)
+
+- **2026-12-07, round 14. Proved by finite computation and an all-K reduction:** the sharp total bound holds for every substitution over a skeleton with at most nine odd arcs, for arbitrarily many centers. Weighted splitting of isolated one- or two-class runs gives a circumference bound of 2q−1 at any fixed odd-arc cap q. For q=9, only ten supports at K=15 and two at K=17 remain. A triangle SAT search and an independent standard-library cut-order checker reject all 224 exceptional lifts required for the total bound. The unrestricted H1 statement and its Lean proof remain open. [Proof and reproduction](s3/ROUND14.md)
+
+- **2026-12-06, round 13.** An order-preserving projection of substitution quotients settles the slices with even exterior full-slot parity in every arc. At nine odd arcs it gives an all-K graded result for one supporting arc and a quantitative weighted bound for arbitrary support. A six-center example obstructs projecting two odd parities. Cut-order propagation alone rules out the saved threshold obstructions at K=9,11,13. For the actual configuration, any unused class already gives the binary bound by adjacent-pair coding. [Proofs and checks](s3/ROUND13.md)
+
 - **2026-12-06. Exact finite result: L(13)=80.** At n=7 the sharp grade counts are 13, 50 and 17. Two SAT encodings and independent triangle backtracking verify the two nontrivial upper bounds. An explicit 80-point witness passes all 82,160 triangles. For every K the graded conjecture holds for filled three-center skeletons and is sharp in every grade simultaneously. The unrestricted theorem is open. [Proof, certificates and reproduction](s3/ROUND11.md)
 
 - **2026-12-04, round 10 (Half Lemma route; no proof).**

@@ -6,6 +6,7 @@
 
 # Separate working repository and nested Git metadata
 /oma-work/
+/oma-physics/
 **/.git/
 
 # Generated caches and build products
